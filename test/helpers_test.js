@@ -15,9 +15,11 @@ test("esc makes text safe to put in HTML", () => {
   assert.equal(esc(12), "12");
 });
 
-test("fmtModifier: multipliers as percentages, everything else as a signed number", () => {
+test("fmtModifier: multipliers, throughput and price impact as percentages, everything else as a signed number", () => {
   assert.equal(fmtModifier({ key: "unit_offense_mult", value: 0.1 }), "+10%");
   assert.equal(fmtModifier({ key: "unit_morale_loss_mult", value: -0.25 }), "-25%");
+  assert.equal(fmtModifier({ key: "building_iron_mine_throughput_add", value: 0.15 }), "+15%", "throughput is a percentage, as in the game");
+  assert.equal(fmtModifier({ key: "state_market_access_price_impact", value: 0.05 }), "+5%");
   assert.equal(fmtModifier({ key: "unit_offense_add", value: 20 }), "+20");
   assert.equal(fmtModifier({ key: "ship_armor_add", value: -5 }), "-5");
   assert.equal(fmtModifier({ key: "ship_speed_add", value: 0.333 }), "+0.33");

@@ -2,7 +2,7 @@
 // elements by id and connect their buttons as soon as they load. Node has no page, so this sets up a small stand-in
 // for one -- just enough for the code to run -- and serves the test data in place of /vic3/data.json and economy.json.
 // Rendering then writes HTML into the stand-in elements, where a test can read it back (html("armyTable")).
-import { data, economy } from "./fixtures/data.js";
+import { data, economy, map } from "./fixtures/data.js";
 
 class FakeClassList {
   #set = new Set();
@@ -38,7 +38,7 @@ export class FakeElement {
 
 const elements = new Map();
 const byId = id => { if (!elements.has(id)) elements.set(id, new FakeElement(id)); return elements.get(id); };
-const VIEWS = ["techView", "armyView", "unitView", "economyView", "tradeView", "lawView"];
+const VIEWS = ["techView", "armyView", "unitView", "economyView", "tradeView", "lawView", "mapView"];
 VIEWS.forEach(id => byId(id).classList.add("view"));
 byId("techView").classList.add("on");
 const tabButtons = VIEWS.map(view => Object.assign(new FakeElement(), { dataset: { view } }));
@@ -77,12 +77,14 @@ globalThis.requestAnimationFrame = fn => setTimeout(fn, 0);
 globalThis.innerWidth = 1600; globalThis.innerHeight = 1000; globalThis.devicePixelRatio = 1;
 globalThis.localStorage = { getItem: () => null, setItem() {} };
 globalThis.Image = class { set src(_) {} };
+// What a canvas is given to draw (the Map tab): kept so a test can look at the pixels.
+globalThis.ImageData = class { constructor(data, width, height) { Object.assign(this, { data, width, height }); } };
 // IndexedDB is left out on purpose: the recent-saves list then fails quietly, as in a private window.
 
 // The data files: a fresh copy each time, so a test that changes the data can't affect the next one.
 globalThis.fetch = async url => {
   const path = String(url).split("?")[0];
-  const body = path === "/vic3/data.json" ? data() : path === "/vic3/economy.json" ? economy() : null;
+  const body = { "/vic3/data.json": data, "/vic3/economy.json": economy, "/vic3/map.json": map }[path]?.() ?? null;
   if (!body) return { ok: false, status: 404, json: async () => ({}) };
   return { ok: true, status: 200, json: async () => body };
 };

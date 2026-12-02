@@ -1,0 +1,29 @@
+/* Map tab. */
+#mapView { flex-direction: row; }
+.map-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.map-bar { display: flex; align-items: center; gap: 12px; padding: 10px 20px; border-bottom: 1px solid var(--line); }
+/* One line, always: a line that grew or shrank would move the map under the mouse. */
+.map-bar p { flex: 1; margin: 0; line-height: 28px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.map-zoom button {
+  width: 30px; height: 28px; font-size: 1.1em; line-height: 1; cursor: pointer;
+  background: var(--panel); color: var(--ink); border: 1px solid var(--line);
+}
+.map-zoom button:first-child { border-radius: 4px 0 0 4px; }
+.map-zoom button:last-child { border-radius: 0 4px 4px 0; border-left: none; }
+.map-zoom button:hover { color: var(--accent); }
+#mapNote:empty { display: none; }
+#mapNote { font-size: 0.78em; color: var(--muted); padding: 8px 20px 0; margin: 0; }
+.map-wrap { flex: 1; overflow: auto; min-height: 0; background: rgb(157 185 198); }
+#mapCanvas { display: block; width: 100%; height: auto; cursor: pointer; touch-action: none; }
+#mapPanel .owners { list-style: none; padding: 0; margin: 6px 0; }
+#mapPanel .owners button {
+  display: flex; align-items: center; gap: 6px; width: 100%; padding: 5px 6px; text-align: left; cursor: pointer;
+  background: none; border: 1px solid transparent; border-radius: 4px; color: var(--ink); font: inherit;
+}
+#mapPanel .owners button:hover { border-color: var(--line); background: var(--node); }
+#mapPanel .trait { margin: 6px 0 10px; }
+#mapPanel .trait b { display: flex; align-items: center; font-weight: 600; }
+#mapPanel .trait ul { padding-left: 22px; }
+#mapPanel .trait p, #mapPanel p.crops { margin: 2px 0 0; font-size: 0.9em; }
+#mapPanel .trait p { padding-left: 22px; }
+#mapPanel h4 { margin: 8px 0 2px; font-size: 0.9em; font-weight: 600; }

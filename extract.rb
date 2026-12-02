@@ -1,7 +1,7 @@
 #!/usr/bin/env ruby
 # Extracts the Victoria 3 tech tree, every country's 1836 starting techs,
 # armies, units, buildings and resources straight out of a local game
-# install, into vic3/ (data.json, economy.json and PNG images) for
+# install, into vic3/ (data.json, economy.json, map.json and PNG images) for
 # index.html. Re-run after a game patch, then ./deploy.sh.
 #
 #   ruby extract.rb                      # default Steam install on macOS
@@ -75,8 +75,10 @@ class Vic3Extractor
     write_links(data[:countries])
     economy = extract_economy(data[:countries].map { |c| c[:tag] }.to_set)
     @out.join("economy.json").write(JSON.generate(economy))
+    pieces = write_map(data[:countries].map { |c| c[:tag] }.to_set)
     puts "Wrote #{data[:techs].size} techs, #{units.size} units, #{ships.size} ships, #{mobilization.size} mobilization options, " \
-         "#{laws.size} laws, #{data[:countries].size} countries, #{economy[:buildings].size} building types to #{@out}"
+         "#{laws.size} laws, #{data[:countries].size} countries, #{economy[:buildings].size} building types, " \
+         "a map of #{pieces} state pieces to #{@out}"
   end
 
   # Country name -> tag, for other pages that mention countries by name and want to link here
@@ -788,6 +790,135 @@ class Vic3Extractor
         apply_laws(effects[k], country, effects, laws, active) if effects.key?(k) && v == "yes"
       end
     end
+  end
+
+  # The Map tab's two files.
+  #
+  # map.png is the province map (map_data/provinces.png) at half size, with
+  # each pixel's colour replaced by a number: which piece of the world it
+  # belongs to, red = low byte, green = high byte (blue is always 0). A piece
+  # is one owner's part of a state region, so a region split between
+  # countries is several pieces; 0 is water (seas and lakes). Half size
+  # (4096x1808) keeps the smallest states a few pixels wide and the file small.
+  #
+  # map.json says what the numbers mean: pieces[n] = [state region, owner
+  # tag or nil], the states' names, and each owner's map colour from its
+  # country definition.
+  MAP_SCALE = 2
+
+  def write_map(country_tags)
+    map = @game.join("map_data")
+    water = map.join("default.map").read.scan(/(?:sea_starts|lakes)\s*=\s*\{([^}]*)\}/m).flatten
+                .flat_map { |list| list.scan(/x\h{6}/i) }.to_set { |x| x[1..].to_i(16) }
+
+    region_of = {}
+    traits_of = {}
+    Dir[map.join("state_regions/*.txt")].sort.flat_map { |f| read(f) }.each do |id, _, body|
+      next unless body.is_a?(Array)
+      Vic3Script.list(Vic3Script.value(body, "provinces")).each { |p| region_of[p[1..].to_i(16)] = id }
+      traits = Vic3Script.list(Vic3Script.value(body, "traits"))
+      traits_of[id] = traits if traits.any?
+    end
+    owner_of = {}
+    read(@game.join("common/history/states/00_states.txt")).each do |_, _, top|
+      next unless top.is_a?(Array)
+      top.each do |state, _, body|
+        next unless state&.start_with?("s:") && body.is_a?(Array)
+        Vic3Script.values(body, "create_state").each do |cs|
+          tag = Vic3Script.value(cs, "country")&.delete_prefix("c:")
+          next unless country_tags.include?(tag)
+          Vic3Script.list(Vic3Script.value(cs, "owned_provinces")).each { |p| owner_of[p[1..].to_i(16)] = tag }
+        end
+      end
+    end
+
+    pieces = [nil]                 # pieces[0]: water
+    index = {}                     # [region, owner] -> piece number
+    number = Hash.new do |h, colour|
+      h[colour] = if water.include?(colour) || !region_of[colour] then 0
+                  else index[[region_of[colour], owner_of[colour]]] ||= (pieces << [region_of[colour], owner_of[colour]]).size - 1
+                  end
+    end
+
+    png = map.join("provinces.png").to_s
+    w, h = IO.popen(["magick", "identify", "-format", "%w %h", png], &:read).split.map(&:to_i)
+    w /= MAP_SCALE; h /= MAP_SCALE
+    raw = IO.popen(["magick", png, "-sample", "#{w}x#{h}!", "-depth", "8", "rgb:-"], "rb", &:read)
+    out = String.new(capacity: w * h * 3, encoding: Encoding::BINARY)
+    raw.unpack("C*").each_slice(3) { |r, g, b| n = number[(r << 16) | (g << 8) | b]; out << (n & 255) << (n >> 8) << 0 }
+    raise "More map pieces (#{pieces.size}) than two bytes can number" if pieces.size > 65_536
+
+    # Truecolour (colour type 2) and no colour profile: the page reads the numbers back exactly.
+    IO.popen(["magick", "-size", "#{w}x#{h}", "-depth", "8", "rgb:-", "-strip", "-define", "png:color-type=2",
+              @out.join("map.png").to_s], "wb") { |io| io.write(out) }
+
+    owners = pieces.compact.filter_map(&:last).uniq
+    regions = pieces.compact.map(&:first).uniq
+    @out.join("map.json").write(JSON.generate(
+      width: w, height: h, pieces: pieces.drop(1),
+      states: regions.to_h { |id| [id, text(id) || humanize(id.delete_prefix("STATE_"))] },
+      colors: owners.to_h { |tag| [tag, map_colour(Vic3Script.value(country_definitions[tag] || [], "color"), country_definitions[tag])] },
+      **state_details(traits_of)
+    ))
+    pieces.size - 1
+  end
+
+  # What the map's state panel shows besides the owners (resources and
+  # buildings come from economy.json): each state's traits, every trait's
+  # name, icon and bonuses (and the techs that end a bad one, like quinine
+  # for malaria), and each state's 1836 population by owner and culture,
+  # biggest first: pops[state][tag] = [[culture, size], ...].
+  def state_details(traits_of)
+    defs = files("state_traits").flat_map { |f| read(f) }.select { |_, _, body| body.is_a?(Array) }.to_h { |id, _, body| [id, body] }
+    traits = traits_of.values.flatten.uniq.sort.filter_map do |id|
+      body = defs[id] or next
+      [id, { name: text(id) || humanize(id.delete_prefix("state_trait_")),
+             icon: image(Vic3Script.value(body, "icon"), "traits", 48),
+             modifiers: modifiers(Vic3Script.value(body, "modifier")),
+             ended_by: Vic3Script.list(Vic3Script.value(body, "disabling_technologies")).map { |t| text(t) || humanize(t) } }]
+    end.to_h
+
+    pops = Hash.new { |h, k| h[k] = Hash.new { |hh, kk| hh[kk] = Hash.new(0) } }
+    Dir[@game.join("common/history/pops/*.txt")].sort.flat_map { |f| read(f) }.each do |_, _, top|
+      next unless top.is_a?(Array)
+      top.each do |state, _, owners|
+        next unless state&.start_with?("s:") && owners.is_a?(Array)
+        owners.each do |owner, _, body|
+          next unless owner&.start_with?("region_state:") && body.is_a?(Array)
+          Vic3Script.values(body, "create_pop").each do |pop|
+            pops[state.delete_prefix("s:")][owner.delete_prefix("region_state:")][Vic3Script.value(pop, "culture")] += Vic3Script.value(pop, "size").to_i
+          end
+        end
+      end
+    end
+    pops = pops.transform_values { |by_owner| by_owner.transform_values { |c| c.sort_by { |_, n| -n }.map(&:to_a) } }
+    cultures = pops.values.flat_map(&:values).flatten(1).map(&:first).uniq.sort.to_h { |id| [id, text(id) || humanize(id)] }
+
+    { traits_of: traits_of, traits: traits, pops: pops, cultures: cultures }
+  end
+
+  # A country definition's colour as "#rrggbb": either "{ r g b }" (0-255), or
+  # "hsv{ h s v }" (0-1) / "hsv360{ h s v }" (0-360, 0-100), which the parser
+  # reads as the word followed by a block with no key.
+  def map_colour(value, body)
+    if value.is_a?(Array)
+      r, g, b = Vic3Script.list(value).map(&:to_f)
+    elsif %w[hsv hsv360].include?(value)
+      at = body.index { |k, _, v| k == "color" && v == value }
+      h, s, v = Vic3Script.list(body[at + 1].last).map(&:to_f)
+      h, s, v = h / 360, s / 100, v / 100 if value == "hsv360"
+      r, g, b = hsv_to_rgb(h, s, v)
+    else
+      return "#888888"
+    end
+    format("#%02x%02x%02x", r.round.clamp(0, 255), g.round.clamp(0, 255), b.round.clamp(0, 255))
+  end
+
+  def hsv_to_rgb(h, s, v)
+    i = (h * 6).floor % 6
+    f = h * 6 - (h * 6).floor
+    p, q, t = v * (1 - s), v * (1 - f * s), v * (1 - (1 - f) * s)
+    [[v, t, p], [q, v, p], [p, v, t], [p, q, v], [t, p, v], [v, p, q]][i].map { |c| c * 255 }
   end
 
   # Land provinces touching a sea province on the province map

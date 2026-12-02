@@ -57,6 +57,7 @@
   <link rel="stylesheet" href="/css/save.css">
   <link rel="stylesheet" href="/css/trade.css">
   <link rel="stylesheet" href="/css/laws.css">
+  <link rel="stylesheet" href="/css/map.css">
   <link rel="stylesheet" href="/css/phones.css">
 </head>
 <body>
@@ -75,6 +76,7 @@
       <button data-view="economyView">Economy</button>
       <button data-view="tradeView">Trade</button>
       <button data-view="lawView">Laws</button>
+      <button data-view="mapView">Map</button>
     </div>
     <div class="save-ctl" id="saveCtl">
       <button id="loadSave" title="See your own campaign in every tab">Load your save…</button>
@@ -152,6 +154,18 @@
       <div class="subtabs" id="lawTabs"></div>
       <p class="note" id="lawNote"></p>
       <div id="lawBody"></div>
+    </section>
+
+    <section class="view" id="mapView">
+      <div class="map-main">
+        <div class="map-bar">
+          <p id="mapHover"></p>
+          <div class="map-zoom" id="mapZoom"><button data-zoom="out" title="Zoom out">−</button><button data-zoom="in" title="Zoom in">+</button></div>
+        </div>
+        <p class="note" id="mapNote"></p>
+        <div class="map-wrap" id="mapWrap"><canvas id="mapCanvas" width="1" height="1"></canvas></div>
+      </div>
+      <div class="detail" id="mapPanel"></div>
     </section>
 
     <!--seo:about-->

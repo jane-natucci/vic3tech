@@ -62,6 +62,12 @@
   .econ-main { flex: none; overflow-x: auto; overflow-y: hidden; }
   .econ-main table { margin: 10px 12px 16px; width: auto; }
   #econDetail { display: block; width: auto; border-left: none; border-top: 1px solid var(--line); padding: 14px 16px 30px; }
+  /* Map: the map on top, the selected state's panel under it. */
+  #mapView { flex-direction: column; overflow-y: auto; }
+  .map-main { flex: none; }
+  .map-bar { padding: 8px 12px; }
+  .map-wrap { flex: none; height: 60vh; }
+  #mapPanel { width: auto; border-left: none; border-top: 1px solid var(--line); padding: 14px 16px 30px; }
   .unit-note { padding: 8px 12px 0; }
   #unitGrid { padding: 10px 12px 30px; gap: 10px; --rowhead: 58px; }
   .urow-head { font-size: 0.85em; overflow-wrap: anywhere; }

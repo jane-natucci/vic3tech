@@ -28,7 +28,7 @@ export const catCount = (c, cat) => c.techs.filter(t => state.techs[t].category 
 
 export function fmtModifier(m) {
   const sign = m.value > 0 ? "+" : "";
-  if (/_mult$/.test(m.key)) return sign + Math.round(m.value * 100) + "%";
+  if (/_mult$|_throughput_add$|_price_impact$/.test(m.key)) return sign + Math.round(m.value * 100) + "%";
   return sign + (Number.isInteger(m.value) ? m.value : m.value.toFixed(2));
 }
 

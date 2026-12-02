@@ -131,3 +131,29 @@ export const economy = () => ({
     JAP: { states: [state("STATE_KYUSHU", "Kyushu", 1, 30, { building_wheat_farm: 2 }), state("STATE_EZO", "Ezo", 1, 10, {}, { arable: [] })] },
   },
 });
+
+// A 4x3-pixel stand-in for vic3/map.json and map.png. pixels() is the picture as the browser decodes it (RGBA), each
+// pixel's piece number in red (low byte) and green (high byte); 0 is water. Bretland is split between Britain and France.
+//   1 1 2 3      1 Avalon (GBR)     3 Bretland (FRA)
+//   1 0 0 3      2 Bretland (GBR)   4 Kyushu (JAP)
+//   4 4 0 0
+export const map = () => ({
+  width: 4, height: 3,
+  pieces: [["STATE_AVALON", "GBR"], ["STATE_BRETLAND", "GBR"], ["STATE_BRETLAND", "FRA"], ["STATE_KYUSHU", "JAP"]],
+  states: { STATE_AVALON: "Avalon", STATE_BRETLAND: "Bretland", STATE_KYUSHU: "Kyushu" },
+  colors: { GBR: "#c81e1e", FRA: "#1e1ec8", JAP: "#ffffff" },
+  traits_of: { STATE_AVALON: ["state_trait_good_soils", "state_trait_malaria"] },
+  traits: {
+    state_trait_good_soils: { name: "Good Soils", icon: "traits/good_soils.png", ended_by: [],
+                              modifiers: [{ key: "building_group_bg_agriculture_throughput_add", name: "Agriculture Throughput", value: 0.1 }] },
+    state_trait_malaria: { name: "Malaria", icon: "traits/malaria.png", ended_by: ["Quinine"],
+                           modifiers: [{ key: "state_non_homeland_mortality_mult", name: "Mortality in non-Homeland States", value: 0.15 }] },
+  },
+  pops: {
+    STATE_AVALON: { GBR: [["avalonian", 300000], ["welsh", 100000]] },
+    STATE_BRETLAND: { GBR: [["breton", 50000]], FRA: [["breton", 150000], ["french", 50000]] },
+    STATE_KYUSHU: { JAP: [["japanese", 2000000]] },
+  },
+  cultures: { avalonian: "Avalonian", welsh: "Welsh", breton: "Breton", french: "French", japanese: "Japanese" },
+});
+export const mapPixels = () => new Uint8ClampedArray([1, 1, 2, 3, 1, 0, 0, 3, 4, 4, 0, 0].flatMap(n => [n & 255, n >> 8, 0, 255]));

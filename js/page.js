@@ -10,6 +10,7 @@ import { unitsTab } from "./views/units.js";
 import { economyTab } from "./views/economy.js";
 import { tradeTab } from "./views/trade.js";
 import { lawsTab } from "./views/laws.js";
+import { mapTab } from "./views/map.js";
 
 // --- The tabs ----------------------------------------------------------------------------------------------------
 
@@ -23,7 +24,7 @@ import { lawsTab } from "./views/laws.js";
 //   alwaysDrawn   drawn on every redraw, even while hidden
 // A function rather than a list: the tab files import this file, so their descriptions only exist once
 // everything has loaded.
-export const allTabs = () => [techTab, armiesTab, unitsTab, economyTab, tradeTab, lawsTab];
+export const allTabs = () => [techTab, armiesTab, unitsTab, economyTab, tradeTab, lawsTab, mapTab];
 export const tabOf = view => allTabs().find(t => t.view === view);
 export const openTab = () => tabOf(document.querySelector(".view.on")?.id);
 

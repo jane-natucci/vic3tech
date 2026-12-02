@@ -102,7 +102,7 @@ const levelsIn = st => Object.values(st.buildings).reduce((a, b) => a + b, 0);
 
 export const bName = id => economy.buildings[id]?.name || id;
 export const resName = id => id === "arable_land" ? "Arable land" : bName(id);
-const buildingIcon = id => economy.buildings[id]?.icon ? `<img class="ico" src="${asset(economy.buildings[id].icon)}" alt="">` : "";
+export const buildingIcon = id => economy.buildings[id]?.icon ? `<img class="ico" src="${asset(economy.buildings[id].icon)}" alt="">` : "";
 const resourceIcon = id => id === "arable_land" ? "" : buildingIcon(id);
 const n0 = n => Math.round(n).toLocaleString("en");
 const undiscoveredNote = n => ` <i class="muted">+${n0(n)}</i>`;
