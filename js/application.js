@@ -19,10 +19,6 @@ import "./save/load.js";
 import "./save/recent.js";
 import { openSharedFromUrl } from "./save/share.js";
 
-// The header's "Build <sha>" link: a local preview has no build to show.
-// Split so deploy.sh's substitution can't rewrite this check too.
-if (document.getElementById("buildLink").href.includes("__BUILD" + "_SHA__")) document.getElementById("buildLink").remove();
-
 // Start-up: load the 1836 data, then open the country, tab and tech the address asks for.
 fetch(asset("data.json")).then(r => r.json()).then(data => {
   state.data = data;
