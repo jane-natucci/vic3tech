@@ -14,7 +14,8 @@
 #mapNote:empty { display: none; }
 #mapNote { font-size: 0.78em; color: var(--muted); padding: 8px 20px 0; margin: 0; }
 .map-wrap { flex: 1; overflow: auto; min-height: 0; background: rgb(157 185 198); }
-#mapCanvas { display: block; width: 100%; height: auto; cursor: pointer; touch-action: none; }
+/* pixelated: zoomed in, each map pixel stays a sharp square instead of a blur. */
+#mapCanvas { display: block; width: 100%; height: auto; cursor: pointer; touch-action: none; image-rendering: pixelated; }
 #mapPanel .owners { list-style: none; padding: 0; margin: 6px 0; }
 #mapPanel .owners button {
   display: flex; align-items: center; gap: 6px; width: 100%; padding: 5px 6px; text-align: left; cursor: pointer;

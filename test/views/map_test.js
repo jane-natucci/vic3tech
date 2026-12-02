@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { mapPixels } from "../fixtures/data.js";
 import { state } from "../../js/state.js";
 import { showView, parseHash } from "../../js/page.js";
-import { mapIO, loadMap, pieceAt, stateAt, rgbAt, hoverAt, clickAt, WATER } from "../../js/views/map.js";
+import { mapIO, loadMap, pieceAt, stateAt, rgbAt, hoverAt, clickAt, countryBox, fitZoom, MAX_ZOOM, WATER } from "../../js/views/map.js";
 import { economy, loadEconomy } from "../../js/views/economy.js";
 import "../../js/application.js";
 
@@ -135,6 +135,29 @@ test("clicking the water clears the selection", () => {
   clickAt(1, 1);
   assert.equal(state.mapState, null);
   assert.match(html("mapPanel"), /Click a state/);
+});
+
+test("a country's box: its own pieces in its home region, not its colonies", () => {
+  // Britain: Avalon (0,0 0,1 1,0) and its part of Bretland (2,0); France: its part of Bretland (3,0 3,1).
+  assert.deepEqual(countryBox("GBR"), { x0: 0, y0: 0, x1: 2, y1: 1 });
+  assert.deepEqual(countryBox("FRA"), { x0: 3, y0: 0, x1: 3, y1: 1 });
+  assert.equal(countryBox("XXX"), null);
+  // Japan's home region is Asia, where Kyushu is; with no state there, all its land counts.
+  assert.deepEqual(countryBox("JAP"), { x0: 0, y0: 2, x1: 1, y1: 2 });
+  state.data.countries.find(c => c.tag === "JAP").region = "europe";
+  assert.deepEqual(countryBox("JAP"), { x0: 0, y0: 2, x1: 1, y1: 2 });
+  state.data.countries.find(c => c.tag === "JAP").region = "asia";
+});
+
+test("the zoom that fits a box: as close as it fits, between 1x and 16x", () => {
+  // A 4096x1808 map shown 1000 px wide at 1x: 0.244 screen px per map px.
+  const view = { mapW: 4096, viewW: 1000, viewH: 600 };
+  const z = fitZoom({ x0: 1500, y0: 300, x1: 2499, y1: 799 }, view); // 1000 x 500 map px: 244 x 122 screen px at 1x
+  assert.ok(z > 3 && z < 4.2, `zoomed in about as far as the width allows (${z})`);
+  assert.ok(1000 * z * 1000 / 4096 <= 1000 && 500 * z * 1000 / 4096 <= 600, "and it still fits");
+  assert.equal(fitZoom({ x0: 0, y0: 0, x1: 4095, y1: 1807 }, view), 1, "never below 1x");
+  assert.equal(fitZoom({ x0: 10, y0: 10, x1: 12, y1: 12 }, view), MAX_ZOOM, "never above the most it zooms");
+  assert.equal(MAX_ZOOM, 16);
 });
 
 test("the address #TAG/map opens the Map tab", () => {

@@ -87,6 +87,38 @@ export const stateAt = (x, y) => map.pieces[pieceAt(x, y)]?.state ?? null;
 const ownersOf = id => [...new Set(map.pieces.filter(p => p?.state === id).map(p => p.owner))];
 const countryName = tag => state.byTag[tag]?.name || state.data.country_names?.[tag] || tag;
 
+// The rectangle around a country's land in its home region (the region the sidebar groups it under), so Britain's
+// is the British Isles rather than the whole world with Canada and India in it; a country with no land there gets
+// the rectangle around all of it. The 1% of its land furthest out on each side is left out, so specks like
+// Gibraltar, Malta and Heligoland don't stretch Britain's rectangle down to the Mediterranean. null for a country with
+// no land on the map.
+const OUTLYING = 0.01;
+export function countryBox(tag) {
+  const home = state.byTag[tag]?.region, regionOf = state.data.state_regions || {};
+  const pieces = new Set(), homePieces = new Set();
+  map.pieces.forEach((p, n) => { if (p?.owner === tag) { pieces.add(n); if (regionOf[p.state] === home) homePieces.add(n); } });
+  const wanted = homePieces.size ? homePieces : pieces;
+  if (!wanted.size) return null;
+  const xs = [], ys = [];
+  for (let i = 0; i < map.piece.length; i++) {
+    if (wanted.has(map.piece[i])) { xs.push(i % map.w); ys.push(Math.floor(i / map.w)); }
+  }
+  if (!xs.length) return null;
+  const sorted = a => Uint16Array.from(a).sort();
+  const cut = Math.floor(xs.length * OUTLYING), sx = sorted(xs), sy = sorted(ys);
+  return { x0: sx[cut], x1: sx[sx.length - 1 - cut], y0: sy[cut], y1: sy[sy.length - 1 - cut] };
+}
+
+// The closest zoom (1x to MAX_ZOOM) at which a box of the map still fits the view, with a little room around it. At 1x the
+// map is as wide as the view, so a map pixel is viewW / mapW screen pixels.
+const FIT_MARGIN = 0.85;
+// Far enough in that a small country (Belgium, Britain) fills the view; a map pixel is then a few screen pixels.
+export const MAX_ZOOM = 16;
+export function fitZoom(box, { mapW, viewW, viewH }) {
+  const perPixel = viewW / mapW, w = box.x1 - box.x0 + 1, h = box.y1 - box.y0 + 1;
+  return Math.min(Math.max(FIT_MARGIN * Math.min(viewW / (w * perPixel), viewH / (h * perPixel)), 1), MAX_ZOOM);
+}
+
 // --- Painting -----------------------------------------------------------------------------------------------------
 
 // Paints the map's own picture within a rectangle: each state in its owner's colour, water, and the borders. A pixel
@@ -141,6 +173,21 @@ export function renderMap() {
   }
   loadEconomy(); // the panel's resources and buildings; draws the page again once it arrives
   renderHover(); renderPanel();
+  zoomToCountry();
+}
+
+// When the tab opens, and whenever another country is picked while it's open: zoom in on that country.
+let zoomedTo = null;
+function zoomToCountry() {
+  const tag = state.pinned;
+  if (tag === zoomedTo || !wrap.clientWidth) return; // the same country, or the tab isn't showing yet
+  zoomedTo = tag;
+  const box = countryBox(tag);
+  if (!box) return;
+  setZoom(fitZoom(box, { mapW: map.w, viewW: wrap.clientWidth, viewH: wrap.clientHeight }));
+  const perPixel = canvas.clientWidth / map.w;
+  wrap.scrollLeft = (box.x0 + box.x1 + 1) / 2 * perPixel - wrap.clientWidth / 2;
+  wrap.scrollTop = (box.y0 + box.y1 + 1) / 2 * perPixel - wrap.clientHeight / 2;
 }
 
 function renderHover() {
@@ -266,7 +313,7 @@ function pixelOf(e) {
 
 // Zooms in or out, keeping the point under the mouse (or the middle of the view) where it is.
 function setZoom(next, e) {
-  next = Math.min(Math.max(next, 1), 8);
+  next = Math.min(Math.max(next, 1), MAX_ZOOM);
   if (next === zoom) return;
   const r = wrap.getBoundingClientRect();
   const px = e ? e.clientX - r.left : r.width / 2, py = e ? e.clientY - r.top : r.height / 2;
