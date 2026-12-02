@@ -1,0 +1,4 @@
+/target
+/pkg
+# Notes about one machine's setup: kept out of the public repo.
+/LOCAL.md

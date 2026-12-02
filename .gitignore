@@ -4,6 +4,9 @@
 !/vic3/favicon.svg
 !/vic3/og-image.jpg
 !/vic3/save-worker.js
+# The save reader, built from save-reader/ by bin/build-save-reader: committed, so deploys need no Rust.
+!/vic3/save_reader.js
+!/vic3/save_reader_bg.wasm
 .DS_Store
 # The Steam guide's text is tracked; its screenshots show Paradox's game art.
 /steam-guide/*

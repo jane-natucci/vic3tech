@@ -16,7 +16,7 @@ The generated files come from Paradox's game data, so they're **not in this repo
 
 ## Loading a save (prototype, `save-loading` branch)
 
-Drop a *melted* save onto the page (or use "Load a melted save…") and every tab shows that campaign instead of 1836. Vic3 saves are binary by default; melt them first on [pdx.tools](https://pdx.tools) (open the save, then "Melt"). `vic3/save-worker.js` reads the file in your browser (a 361 MB save takes about 2 seconds), so nothing is uploaded.
+Drop a *melted* save onto the page (or use "Load a melted save…") and every tab shows that campaign instead of 1836. Vic3 saves are binary by default; melt them first on [pdx.tools](https://pdx.tools) (open the save, then "Melt"). `vic3/save-worker.js` reads the file in your browser, so nothing is uploaded. The reading itself is Rust compiled to WebAssembly (`save-reader/`, about twice as fast as the JavaScript it replaced): see [save-reader/README.md](save-reader/README.md) for what it needs installed, how to rebuild it (`bin/build-save-reader`), and why binary saves still need melting.
 
 Every save you load, from a file or a shared link, is kept in the browser's IndexedDB as its gzipped summary (60–150 KB each, newest 20). Click the date in the header to reopen one instantly, or go back to 1836.
 

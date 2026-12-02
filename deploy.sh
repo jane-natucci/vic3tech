@@ -74,11 +74,16 @@ ruby seo.rb "$data" "$tmp/index.html" "$tmp/seo"
 # Assets first, page last, so a new page never points at files not yet there.
 if [ "${1:-}" = "--code-only" ]; then
   for f in $tracked; do
-    aws s3 cp "$f" "s3://${bucket}/${f}" --only-show-errors --cache-control "public, max-age=31536000"
+    aws s3 cp "$f" "s3://${bucket}/${f}" --only-show-errors --cache-control "public, max-age=31536000" \
+      $([[ "$f" == *.wasm ]] && echo --content-type application/wasm)
   done
 else
   aws s3 sync vic3/ "s3://${bucket}/vic3/" --delete --exclude ".DS_Store" --exclude "*.v3" --exclude "links.json" \
     --cache-control "public, max-age=31536000"
+  # The save reader's WebAssembly, said to be that: browsers only stream-compile a module sent as application/wasm.
+  for f in vic3/*.wasm; do
+    aws s3 cp "$f" "s3://${bucket}/${f}" --only-show-errors --cache-control "public, max-age=31536000" --content-type application/wasm
+  done
   # links.json (country name -> tag) is read by other apps that link here; at the root, not under the
   # year-long-cached /vic3/, so a change shows up within the hour.
   aws s3 cp vic3/links.json "s3://${bucket}/links.json" --only-show-errors \

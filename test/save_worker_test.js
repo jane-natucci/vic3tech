@@ -1,9 +1,14 @@
-// vic3/save-worker.js: reading a melted save into the per-country summary the page shows. The save below is written
+// vic3/save-worker.js and the Rust reader it runs (save-reader/): reading a melted save into the per-country summary the page shows. The save below is written
 // by hand in the game's format (one tab per nesting level), with one or two entries in every section the reader uses.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
 
 globalThis.self = {};
+// The worker loads the reader (Rust, as WebAssembly) with importScripts; here it's loaded once up front instead.
+vm.runInThisContext(readFileSync(new URL("../vic3/save_reader.js", import.meta.url), "utf8"));
+wasm_bindgen.initSync({ module: readFileSync(new URL("../vic3/save_reader_bg.wasm", import.meta.url)) });
 await import("../vic3/save-worker.js");
 
 // Runs the worker on a save's text, the way the page does in its Web Worker.

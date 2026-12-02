@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Builds the save reader (save-reader/, Rust) into WebAssembly for the page: vic3/save_reader.js (the glue that loads
+# it) and vic3/save_reader_bg.wasm. Both are committed, so CI and ./deploy.sh --code-only need no Rust.
+# Needs rustup (with the wasm32-unknown-unknown target) and wasm-pack; see save-reader/README.md.
+set -euo pipefail
+cd "$(dirname "$0")/../save-reader"
+cargo test --quiet
+# no-modules: the save worker is a classic Web Worker, which loads the glue with importScripts.
+wasm-pack build --release --target no-modules --no-typescript --no-pack --out-dir pkg
+cp pkg/save_reader.js pkg/save_reader_bg.wasm ../vic3/
+ls -l ../vic3/save_reader.js ../vic3/save_reader_bg.wasm
