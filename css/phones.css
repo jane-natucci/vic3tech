@@ -1,7 +1,7 @@
 /* Narrow windows and phones. Loaded last, so these rules win. */
 /* Narrower desktop windows: "Armies & navies" -> "Armies", "Units &
    mobilization" -> "Units", so the header stays one row. */
-@media (max-width: 1280px) { .tabs .long, .build .long { display: none; } header { column-gap: 16px; } }
+@media (max-width: 1280px) { .tabs .long { display: none; } header { column-gap: 16px; } }
 
 /* Only shown on phones (see below). */
 .picker-head, .sheet-close { display: none; }

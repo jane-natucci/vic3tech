@@ -110,8 +110,6 @@ header h1 .era:hover small, header h1 .era[aria-expanded=true] small { color: va
 .recent .del:hover { color: var(--accent); background: var(--bg); }
 .recent .empty { color: var(--muted); padding: 4px 8px 8px; line-height: 1.45; }
 /* Which commit is deployed, like Achievement Chains' top bar. */
-.build { font-size: 0.72em; color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.build:hover { color: var(--accent); border-color: var(--accent); }
 .tabs { display: flex; gap: 4px; }
 .tabs button {
   font: inherit; font-size: 0.9em;

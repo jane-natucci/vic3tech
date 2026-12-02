@@ -51,11 +51,6 @@ flags_version="$(tr -d '[:space:]' < "$tmp/VERSION")"
 
 version="$(cat "$data" $tracked $code | md5)"
 version="${version:0:10}"
-# The header's "Build <sha>" link points at the deployed commit on GitHub.
-# A local deploy with uncommitted changes to the page or our files says so.
-sha="$(git rev-parse HEAD)"
-label="${sha:0:7}"
-[ -z "$(git status --porcelain -- index.html $tracked js css)" ] || label="${label}-dirty"
 fill=(-e "s/__DATA_VERSION__/${version}/g" -e "s/__FLAGS_VERSION__/${flags_version}/g")
 # The page's code goes to /assets/<version>/ (like a Rails app's fingerprinted assets): each deploy gets a folder of
 # its own that can be cached for a year, and the JavaScript files' imports of each other ("./helpers.js") stay inside
@@ -64,8 +59,7 @@ for f in $code; do
   mkdir -p "$tmp/assets/${version}/$(dirname "$f")"
   sed "${fill[@]}" "$f" > "$tmp/assets/${version}/$f"
 done
-sed "${fill[@]}" -e "s/__BUILD_SHA__/${sha}/g" -e "s/__BUILD_LABEL__/${label}/g" \
-  -e "s#=\"/js/#=\"/assets/${version}/js/#g" -e "s#=\"/css/#=\"/assets/${version}/css/#g" \
+sed "${fill[@]}" -e "s#=\"/js/#=\"/assets/${version}/js/#g" -e "s#=\"/css/#=\"/assets/${version}/css/#g" \
   index.html > "$tmp/index.html"
 
 # The crawlable side: a page per country, the sitemap and the front page (seo.rb).
