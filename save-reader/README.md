@@ -75,6 +75,27 @@ need nothing extra, and they deploy like `save-worker.js` always has. `deploy.sh
 cd save-reader && cargo test
 ```
 
+**To see `lib.rs` in Chrome's DevTools** (breakpoints on Rust lines, Rust variables in the Scope panel), build a debug
+version:
+
+```bash
+bin/build-save-reader --debug
+```
+
+It goes to `save-reader/debug/` (about 5 MB), and the save worker uses it instead of the normal one on `localhost`
+only. Chrome also needs Google's "C/C++ DevTools Support (DWARF)" extension, with "Allow access to file URLs" on in
+its settings: the debug build points at the source files on your machine, and the extension opens them from there.
+Then, on the local site with DevTools open, `lib.rs` (and the dependencies' sources) appear under `save-worker.js`
+in Sources while a save is being read. The page closes the reader right after; to keep one open, run this in the
+Console:
+
+```js
+w = new Worker("/vic3/save-worker.js"); w.postMessage(new Blob(["SAV\ndate=1836.1.1\n"]))
+```
+
+The debug build is git-ignored and never deployed: it's large, and it holds your machine's file paths. Running
+`bin/build-save-reader` without `--debug` deletes it, and the local site is back on the normal reader.
+
 **To compare against the old JavaScript reader** (after a game patch, or after changing the reader), take the last
 JavaScript worker out of git and run both on real saves:
 

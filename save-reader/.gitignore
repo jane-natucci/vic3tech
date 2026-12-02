@@ -2,3 +2,5 @@
 /pkg
 # Notes about one machine's setup: kept out of the public repo.
 /LOCAL.md
+# A debug build (bin/build-save-reader --debug): holds local file paths, never committed.
+/debug

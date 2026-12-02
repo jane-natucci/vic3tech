@@ -16,3 +16,7 @@ serde_json = "1"
 opt-level = 3
 lto = true
 codegen-units = 1
+
+# bin/build-save-reader --debug: keep the debug info that maps the WebAssembly back to lib.rs, for DevTools.
+[package.metadata.wasm-pack.profile.dev.wasm-bindgen]
+dwarf-debug-info = true

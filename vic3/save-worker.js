@@ -10,10 +10,19 @@
 // into the summary.
 
 // The glue and the module are loaded with this worker's own ?v=, so a deploy
-// never mixes a new worker with an old module.
+// never mixes a new worker with an old module. On localhost only, a debug
+// build (bin/build-save-reader --debug, in save-reader/debug/) is used
+// instead when there is one, so DevTools can show lib.rs.
 const version = self.location?.search || "";
-self.importScripts?.(`save_reader.js${version}`);
-const ready = () => wasm_bindgen({ module_or_path: `save_reader_bg.wasm${version}` });
+let module = `save_reader_bg.wasm${version}`;
+if (self.location?.hostname === "localhost") {
+  try {
+    self.importScripts("/save-reader/debug/save_reader.js");
+    module = "/save-reader/debug/save_reader_bg.wasm";
+  } catch { /* no debug build: the normal one below */ }
+}
+if (typeof wasm_bindgen === "undefined") self.importScripts?.(`save_reader.js${version}`);
+const ready = () => wasm_bindgen({ module_or_path: module });
 
 self.onmessage = async ({ data: file }) => {
   try {

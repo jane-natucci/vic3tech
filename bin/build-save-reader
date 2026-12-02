@@ -1,11 +1,25 @@
 #!/usr/bin/env bash
-# Builds the save reader (save-reader/, Rust) into WebAssembly for the page: vic3/save_reader.js (the glue that loads
-# it) and vic3/save_reader_bg.wasm. Both are committed, so CI and ./deploy.sh --code-only need no Rust.
-# Needs rustup (with the wasm32-unknown-unknown target) and wasm-pack; see save-reader/README.md.
+# Builds the save reader (save-reader/, Rust) into WebAssembly for the page. Needs rustup (with the
+# wasm32-unknown-unknown target) and wasm-pack; see save-reader/README.md.
+#
+#   bin/build-save-reader          the release build: vic3/save_reader.js (the glue that loads it) and
+#                                  vic3/save_reader_bg.wasm. Both are committed, so CI and ./deploy.sh --code-only need
+#                                  no Rust. Also removes a debug build, so the local site is back on this one.
+#   bin/build-save-reader --debug  a debug build, for seeing lib.rs in Chrome's DevTools (with the "C/C++ DevTools
+#                                  Support (DWARF)" extension): save-reader/debug/, which the save worker uses instead
+#                                  on localhost only. It's git-ignored and never deployed -- it's several MB, and it
+#                                  holds this machine's file paths (your home folder) so DevTools can open lib.rs.
 set -euo pipefail
 cd "$(dirname "$0")/../save-reader"
 cargo test --quiet
 # no-modules: the save worker is a classic Web Worker, which loads the glue with importScripts.
-wasm-pack build --release --target no-modules --no-typescript --no-pack --out-dir pkg
-cp pkg/save_reader.js pkg/save_reader_bg.wasm ../vic3/
-ls -l ../vic3/save_reader.js ../vic3/save_reader_bg.wasm
+if [ "${1:-}" = "--debug" ]; then
+  wasm-pack build --dev --target no-modules --no-typescript --no-pack --out-dir debug
+  ls -l debug/save_reader.js debug/save_reader_bg.wasm
+  echo "Debug build ready: the local site (localhost) now uses it. bin/build-save-reader (no --debug) switches back."
+else
+  wasm-pack build --release --target no-modules --no-typescript --no-pack --out-dir pkg
+  cp pkg/save_reader.js pkg/save_reader_bg.wasm ../vic3/
+  rm -rf debug
+  ls -l ../vic3/save_reader.js ../vic3/save_reader_bg.wasm
+fi
