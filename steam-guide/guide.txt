@@ -2,7 +2,7 @@ TITLE
 Who starts ahead in 1836? Tech, armies, navies and laws
 
 DESCRIPTION (Steam's short summary)
-The 1836 start in numbers: which countries lead in technology, who has the biggest armies and navies, and which laws are common or rare -- read from the game files. Plus how to look up any country (or your own campaign) yourself.
+The 1836 start in numbers: which countries lead in technology, who has the biggest armies and navies, and which laws are common or rare.
 
 CATEGORY: Gameplay Basics
 
@@ -24,12 +24,10 @@ Before a campaign I always want to know: [i]who actually starts ahead?[/i] Who h
 
 This guide sums up what the 1836 start looks like (game version 1.15.2). If you want to check a specific country, I also made a free fan site with all of it: [url=https://vic3tech.jane.berlin]vic3tech.jane.berlin[/url] -- the rest of the guide shows how to use it, including on your own save.
 
-All numbers come straight from the game's files. Starting laws, technologies, armies and navies were also checked against a save made on the first day of a new game on version 1.15.2: they match for all 449 countries.
-
 ================================================================================
 SECTION 2 TITLE: The 1836 start in numbers
 ================================================================================
-All counts cover the 449 countries that exist on 1 January 1836 -- every one that owns land, not only the ones you'd pick to play: 158 of them are decentralized nations and 123 are subjects (puppets, colonies, protectorates and so on). "Europe" means the 66 whose capital is in Europe.
+All counts cover the 449 countries that exist on 1 January 1836. 158 of them are decentralized nations and 123 are subjects (puppets, colonies, protectorates and so on). "Europe" means the 66 whose capital is in Europe.
 
 [h2]Technology[/h2]
 There are 179 technologies. The game gives every country one of 7 starting tech packages ("tiers"); only 5 countries get the top one:
@@ -48,6 +46,9 @@ Most countries start with substantially fewer technologies: 134 are in tier 4, a
 [tr][td]Russia 200[/td][td]Russia 91[/td][/tr]
 [tr][td]France 187[/td][td]Ottomans 37[/td][/tr]
 [tr][td]Ottomans 162[/td][td]Netherlands 33[/td][/tr]
+[tr][td]Austria 129[/td][td]Egypt 23[/td][/tr]
+[tr][td]Prussia 128[/td][td]USA 21[/td][/tr]
+[tr][td]Great Britain 121[/td][td]Sweden 18[/td][/tr]
 [/table]
 Battalion counts aren't the whole story. China's 485 are 410 Irregular Infantry and 75 Hussars; Irregular Infantry has 10 offense and 10 defense, against 20/25 for the Line Infantry most of Russia's and Austria's army is, and 25/35 for the Skirmish Infantry of France, Britain and Prussia.
 
@@ -69,9 +70,7 @@ SECTION 3 TITLE: Look up any country: technology
 
 On [url=https://vic3tech.jane.berlin]the site[/url], pick a country in the sidebar (hover over another to preview it). The Europe / Whole world switch decides who's listed.
 
-The tech tree shows production, military and society by era, with every prerequisite arrow; techs the country has, can research next, and can't yet look different. Click a tech for its effects, what it unlocks, its cost, and which countries start with it. The sidebar ranks countries by techs in the open category.
-
-Every view has its own link, so you can send someone exactly what you're looking at.
+The tech tree shows production, military and society by era, technologies the country has and can research next. Click a tech for its effects, what it unlocks, its cost, and which countries start with it. The sidebar ranks countries by techs in the open category.
 
 ================================================================================
 SECTION 4 TITLE: Armies, units, economy and trade
@@ -97,12 +96,12 @@ SECTION 5 TITLE: Laws
 ================================================================================
 [IMAGE: 6-laws.png]
 
-Every law group with the country's law highlighted and the alternatives next to it; laws that need a tech or another law it doesn't have yet are dimmed. Click a law for the game's description, its effects, the tech it needs and which countries have it. [b]Across countries[/b] shows how common each law of a group is -- that's where the numbers in this guide come from.
+Every law group with the country's law highlighted and the alternatives next to it; laws that need a tech or another law it doesn't have yet are dimmed. Click a law for the game's description, its effects, the tech it needs and which countries have it.
 
 ================================================================================
 SECTION 6 TITLE: Your own campaign
 ================================================================================
-Every tab can show your game instead of 1836: techs, armies, buildings, treaties, world market prices, trade centers and laws (with the year each one was enacted).
+You can also parse your save file and inspect all the aspects of it like for 1836 start.
 
 [olist]
 [*]Find your save: [i]Documents / Paradox Interactive / Victoria 3 / save games[/i], a .v3 file.
@@ -110,7 +109,7 @@ Every tab can show your game instead of 1836: techs, armies, buildings, treaties
 [*]Drop that file onto the site (or click "Load your save…").
 [/olist]
 
-The save is read in your browser and isn't uploaded; even a 360 MB late-game save takes only a second or two. [b]Share this save[/b] makes a link others can open, phones included -- only a small summary is uploaded for that, never the file. Click the date at the top left to reopen saves you loaded before.
+The save is read and parsed in your browser and isn't uploaded. [b]Share this save[/b] makes a link to share with others or for you to continue in another browser, for example. Click the date at the top left to reopen saves you loaded before.
 
 ================================================================================
 SECTION 7 TITLE: Credits
