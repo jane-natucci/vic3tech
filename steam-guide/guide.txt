@@ -22,7 +22,7 @@ SECTION 1 TITLE: About this guide
 ================================================================================
 Before a campaign I always want to know: [i]who actually starts ahead?[/i] Who has the tech, the army, the navy, the progressive laws? The game doesn't show that side by side, so I read it out of the game files and put it in one place.
 
-This guide sums up what the 1836 start looks like (game version 1.15.2). If you want to check a specific country, I also made a free fan site with all of it: [url=https://vic3tech.jane.berlin]vic3tech.jane.berlin[/url] -- the rest of the guide shows how to use it, including on your own save.
+This guide sums up what the 1836 start looks like. If you want to check a specific country, I also made a free fan site with all of it: [url=https://vic3tech.jane.berlin]vic3tech.jane.berlin[/url] -- the rest of the guide shows how to use it, including on your own save.
 
 ================================================================================
 SECTION 2 TITLE: The 1836 start in numbers
