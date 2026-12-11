@@ -29,16 +29,23 @@ This guide sums up what the 1836 start looks like. If you want to check a specif
 ================================================================================
 SECTION 2 TITLE: The 1836 start in numbers
 ================================================================================
-All counts cover the 449 countries that exist on 1 January 1836. 158 of them are decentralized nations and 123 are subjects (puppets, colonies, protectorates and so on). "Europe" means the 66 whose capital is in Europe.
+The numbers in this guide are about the 449 countries that exist on 1 January 1836. 158 of them are decentralized nations and 123 are subjects (puppets, colonies, protectorates and so on).
 
 [h2]Technology[/h2]
-There are 179 technologies. The game gives every country one of 7 starting tech packages ("tiers"). Only 5 countries get the top one:
-[list]
-[*][b]Great Britain[/b] starts with the most: 53 techs.
-[*][b]Belgium, France, Prussia and the USA[/b] follow with 51 each.
-[*]All five start with 16 military technologies.
-[/list]
-Most countries start with substantially fewer technologies: 134 are in tier 4, and 169 in tiers 6 and 7.
+There are 179 technologies. At the start, the game gives every country one of 7 technology packages, called tiers. Tier 1 is the best and tier 7 the worst. Within a tier, every country gets the same package. Some also get a few extra technologies from their own history, so each tier shows a range.
+
+[table]
+[tr][th]Tier[/th][th]Countries[/th][th]Technologies[/th][th]Who[/th][/tr]
+[tr][td]1[/td][td]5[/td][td]51 to 53[/td][td]Belgium, France, Great Britain, Prussia and the USA[/td][/tr]
+[tr][td]2[/td][td]55[/td][td]43 to 45[/td][td]The rest of northern and central Europe (Austria, the Netherlands, Sweden, Denmark, Norway, Switzerland, Sardinia-Piedmont and the German states), plus the British and Dutch colonies (Canada, Australia, the Cape Colony, the East India Company, the Dutch East Indies)[/td][/tr]
+[tr][td]3[/td][td]47[/td][td]31 to 36[/td][td]Southern and eastern Europe (Russia, Spain, Portugal, the Italian states, Greece and the Balkans), most of Latin America (Mexico, Brazil, Argentina, Chile and others) and Egypt[/td][/tr]
+[tr][td]4[/td][td]134[/td][td]20 to 25[/td][td]Asia, India and the Middle East: the Ottoman Empire, Persia, Great Qing, Japan, Korea, Siam, the Indian states, plus Morocco and Tunis[/td][/tr]
+[tr][td]5[/td][td]39[/td][td]10[/td][td]African kingdoms such as Sokoto, Dahomey, Oyo, Kongo and the Ethiopian states, plus Tahiti and two Māori peoples[/td][/tr]
+[tr][td]6[/td][td]100[/td][td]3 to 5[/td][td]Mostly decentralized peoples in Africa, the Pacific and the Americas[/td][/tr]
+[tr][td]7[/td][td]69[/td][td]none[/td][td]Decentralized peoples in Africa and Asia[/td][/tr]
+[/table]
+
+In tier 1, Belgium, France, Prussia and the USA start with 51 technologies. Great Britain gets 2 extra (Joint-Stock Companies and Labor Movement), so it starts with the most: 53. All five start with 16 military technologies.
 
 [h2]Armies and navies[/h2]
 [table]
@@ -52,18 +59,76 @@ Most countries start with substantially fewer technologies: 134 are in tier 4, a
 [tr][td]Prussia 128[/td][td]USA 21[/td][/tr]
 [tr][td]Great Britain 121[/td][td]Sweden 18[/td][/tr]
 [/table]
-Battalion counts aren't the whole story. China's 485 are 410 Irregular Infantry and 75 Hussars. Irregular Infantry has 10 offense and 10 defense. The Line Infantry in most of Russia's and Austria's armies has 20 and 25, and the Skirmish Infantry of France, Britain and Prussia has 25 and 35.
+Battalion counts aren't the whole story, for example: China's 485 are 410 Irregular Infantry and 75 Hussars and Irregular Infantry has 10 offense and 10 defense. While the Line Infantry (which is in most of Russia's and Austria's armies) has 20 and 25, and the Skirmish Infantry of France, Britain and Prussia has 25 and 35. The difference is obvious.
 
 [h2]Laws[/h2]
-Out of 449 countries (and 66 in Europe):
-[list]
-[*][b]Mercantilism[/b] is the norm: 264 countries, 59 of 66 in Europe. Only 6 start with [b]Free Trade[/b]: the free cities of Bremen, Frankfurt, Hamburg, Krakow and Lübeck, plus Columbia District. Just 3 start with [b]Protectionism[/b]: France, Great Britain and the USA.
-[*][b]Monarchy[/b] rules 233 countries. [b]Presidential Republic[/b] rules 32, [b]Parliamentary Republic[/b] only 3.
-[*][b]Autocracy[/b] is the starting point for 352 countries. Any voting at all is rare: Wealth Voting 19, Census Suffrage 8, Landed Voting 5. Nobody starts with Universal Suffrage.
-[*][b]Serfdom[/b]: 296 countries worldwide, but only 3 in Europe: Russia, the Ottomans and Tarki.
-[*][b]Slavery Banned[/b]: 160 countries, 57 of them in Europe.
-[*][b]Professional Army[/b] in 55 of 66 European countries. The rest of the world mostly starts with [b]Peasant Levies[/b] (316).
-[/list]
+How many of the 449 countries start with each law, and how many of the 66 in Europe.
+
+[b]Trade policy[/b]
+[table]
+[tr][th]Law[/th][th]Countries[/th][th]In Europe[/th][th]Who[/th][/tr]
+[tr][td]Mercantilism[/td][td]264[/td][td]59[/td][td]Most of Europe, India and Asia[/td][/tr]
+[tr][td]Isolationism[/td][td]174[/td][td]0[/td][td]Mostly decentralized peoples in Africa, Asia, the Pacific and the Americas[/td][/tr]
+[tr][td]Free Trade[/td][td]6[/td][td]5[/td][td]Bremen, Frankfurt, Hamburg, Krakow, Lübeck and Columbia District[/td][/tr]
+[tr][td]Protectionism[/td][td]3[/td][td]2[/td][td]France, Great Britain and the USA[/td][/tr]
+[tr][td]Canton System[/td][td]1[/td][td]0[/td][td]Great Qing[/td][/tr]
+[tr][td]Sakoku[/td][td]1[/td][td]0[/td][td]Tokugawa Shogunate[/td][/tr]
+[/table]
+
+[b]Governance[/b]
+[table]
+[tr][th]Law[/th][th]Countries[/th][th]In Europe[/th][th]Who[/th][/tr]
+[tr][td]Monarchy[/td][td]233[/td][td]55[/td][td]Most of Europe, Asia, India and Africa[/td][/tr]
+[tr][td]Chiefdom[/td][td]158[/td][td]0[/td][td]The decentralized nations[/td][/tr]
+[tr][td]Presidential Republic[/td][td]32[/td][td]6[/td][td]Most of Latin America, the USA, the free cities and the Ionian Islands[/td][/tr]
+[tr][td]Colonial Administration[/td][td]18[/td][td]0[/td][td]Colonies such as Canada, Australia, Ceylon, Cuba and the East India Company[/td][/tr]
+[tr][td]Theocracy[/td][td]5[/td][td]3[/td][td]Papal States, Montenegro, Caucasian Imamate, Tibet and the Qasimid State[/td][/tr]
+[tr][td]Parliamentary Republic[/td][td]3[/td][td]2[/td][td]Switzerland, Circassia and Kaurna[/td][/tr]
+[/table]
+
+[b]Who holds power[/b]
+[table]
+[tr][th]Law[/th][th]Countries[/th][th]In Europe[/th][th]Who[/th][/tr]
+[tr][td]Autocracy[/td][td]352[/td][td]19[/td][td]Most of Africa, Asia and India[/td][/tr]
+[tr][td]Oligarchy[/td][td]50[/td][td]32[/td][td]Much of Europe[/td][/tr]
+[tr][td]Wealth Voting[/td][td]19[/td][td]10[/td][td]For example Great Britain, France, Belgium and Brazil[/td][/tr]
+[tr][td]Elder Council[/td][td]12[/td][td]0[/td][td]Native American and hill peoples such as the Apache, Navajo, Naga and Khasi[/td][/tr]
+[tr][td]Census Suffrage[/td][td]8[/td][td]2[/td][td]The USA, Norway, Switzerland, Texas, Central America, Columbia District, Lanfang and Kaurna[/td][/tr]
+[tr][td]Landed Voting[/td][td]5[/td][td]1[/td][td]Upper and Lower Canada, Puerto Rico, Ecuador and the Baltic Governorates[/td][/tr]
+[tr][td]Organic Regulation[/td][td]2[/td][td]2[/td][td]Moldavia and Wallachia[/td][/tr]
+[tr][td]Bakufu[/td][td]1[/td][td]0[/td][td]Tokugawa Shogunate[/td][/tr]
+[tr][td]Universal Suffrage[/td][td]0[/td][td]0[/td][td]Nobody[/td][/tr]
+[/table]
+
+[b]Land[/b]
+[table]
+[tr][th]Law[/th][th]Countries[/th][th]In Europe[/th][th]Who[/th][/tr]
+[tr][td]Serfdom[/td][td]296[/td][td]3[/td][td]Most of Africa and Asia. In Europe only Russia, the Ottomans and Tarki[/td][/tr]
+[tr][td]Tenant Farmers[/td][td]115[/td][td]45[/td][td]Most of Europe and India[/td][/tr]
+[tr][td]Homesteading[/td][td]20[/td][td]0[/td][td]The USA, settler colonies like Canada and Australia, plus Haiti and the Boer states[/td][/tr]
+[tr][td]Peasant Proprietorship[/td][td]8[/td][td]8[/td][td]France, Belgium, the Netherlands, Norway, Switzerland, Serbia, Circassia and the Caucasian Imamate[/td][/tr]
+[tr][td]Manorialism[/td][td]7[/td][td]7[/td][td]Austria, Hungary, Croatia, Transylvania, Congress Poland, Moldavia and Wallachia[/td][/tr]
+[tr][td]Latifundias[/td][td]3[/td][td]3[/td][td]Spain, Portugal and Two Sicilies[/td][/tr]
+[/table]
+
+[b]Slavery[/b]
+[table]
+[tr][th]Law[/th][th]Countries[/th][th]In Europe[/th][th]Who[/th][/tr]
+[tr][td]Debt Slavery[/td][td]222[/td][td]0[/td][td]Most of Africa, India and Asia[/td][/tr]
+[tr][td]Slavery Banned[/td][td]160[/td][td]57[/td][td]Most of Europe, plus parts of Asia, the Pacific and the Americas[/td][/tr]
+[tr][td]Slave Trade[/td][td]45[/td][td]2[/td][td]Africa and the Middle East, plus Brazil, Cuba and Texas. In Europe the Ottomans and Circassia[/td][/tr]
+[tr][td]Legacy Slavery[/td][td]17[/td][td]2[/td][td]The USA, much of South America, Moldavia and Wallachia[/td][/tr]
+[tr][td]Colonial Slavery[/td][td]5[/td][td]5[/td][td]France, Spain, Portugal, the Netherlands and Denmark[/td][/tr]
+[/table]
+
+[b]Army[/b]
+[table]
+[tr][th]Law[/th][th]Countries[/th][th]In Europe[/th][th]Who[/th][/tr]
+[tr][td]Peasant Levies[/td][td]316[/td][td]8[/td][td]Most of Africa and Asia. In Europe Russia, the Ottomans, the Balkans and the Caucasus[/td][/tr]
+[tr][td]Professional Army[/td][td]122[/td][td]55[/td][td]Most of Europe and India[/td][/tr]
+[tr][td]National Militia[/td][td]9[/td][td]3[/td][td]The USA, Switzerland, the Papal States, Texas, Argentina, Paraguay and others[/td][/tr]
+[tr][td]Warrior Caste[/td][td]2[/td][td]0[/td][td]Tokugawa Shogunate and Ezochi[/td][/tr]
+[/table]
 
 ================================================================================
 SECTION 3 TITLE: Look up any country: technology
