@@ -1,7 +1,7 @@
 # Draws Victoria 3's flags from the game's own coat-of-arms recipes (the game has no flag images:
 # it paints each flag from a background pattern, colour-mask emblems and full-colour emblems).
-# Writes vic3/flags/<TAG>.png (288x192) and vic3/flags/s/<TAG>.png (72x48, for lists) for every country in vic3/data.json
-# (run extract.rb first). Each country gets the flag it has at the 1836 start: the game chooses by government,
+# Writes vic3/flags/<TAG>.png (288x192) and vic3/flags/s/<TAG>.png (72x48, for lists) for every country the game
+# defines (run extract.rb first). Each country gets the flag it has at the 1836 start: the game chooses by government,
 # culture and so on (common/flag_definitions), which coa_rules.rb works out.
 #
 #   ruby extract_flags.rb                  # every country
@@ -317,8 +317,16 @@ DEFINITIONS = Dir[GAME.join("common/country_definitions/*.txt").to_s].sort.flat_
 RULES = CoaRules.new(GAME, COUNTRIES.keys.to_set)
 
 def recipe_for(tag)
-  c = COUNTRIES[tag] or return tag
   cultures = Vic3Script.list(Vic3Script.value(DEFINITIONS[tag] || [], "cultures"))
+  c = COUNTRIES[tag]
+  # Countries that only appear later (Germany, Ukraine ...): which variant they fly depends on their laws and capital
+  # then, which we don't know here. So their plain flag, the coat of arms named after the tag, or else what the
+  # game's rules give with no laws at all.
+  unless c
+    return tag if COA.key?(tag)
+
+    return RULES.flag_coa(CoaRules::Facts.new(tag: tag, laws: Set.new, cultures: cultures.to_set), COA.keys.to_set)
+  end
   RULES.flag_coa(CoaRules::Facts.new(tag: tag, laws: c["laws"].to_set, cultures: cultures.to_set), COA.keys.to_set)
 end
 
@@ -336,7 +344,10 @@ def map_colour_tile(tag, dir)
 end
 
 # --- Go ------------------------------------------------------------------------------------------------------------------------
-tags = ARGV.empty? ? JSON.parse(File.read(File.join(__dir__, "vic3/data.json")))["countries"].map { |c| c["tag"] } : ARGV
+# Every country the game defines, not only the 1836 ones, so a save with a country formed or released later shows its
+# flag too. The dynamic ones (D00 ...) are left out: the game makes up their flag during a campaign.
+ALL_TAGS = DEFINITIONS.reject { |_, body| Vic3Script.value(body, "dynamic_country_definition") == "yes" }.keys
+tags = ARGV.empty? ? ALL_TAGS : ARGV
 FileUtils.mkdir_p(OUT.join("s"))
 ok = []
 failed = {}
