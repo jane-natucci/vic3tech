@@ -20,9 +20,11 @@ NOTES ON STEAM'S RULES (not part of the guide)
 ================================================================================
 SECTION 1 TITLE: About this guide
 ================================================================================
+TLDR: This is like a library of countries.
+
 Before a campaign I always want to know: [i]who actually starts ahead?[/i] Who has the tech, the army, the navy, the progressive laws? The game doesn't show that side by side, so I read it out of the game files and put it in one place.
 
-This guide sums up what the 1836 start looks like. If you want to check a specific country, I also made a free fan site with all of it: [url=https://vic3tech.jane.berlin]vic3tech.jane.berlin[/url] -- the rest of the guide shows how to use it, including on your own save.
+This guide sums up what the 1836 start looks like. If you want to check a specific country, I also made a free fan site with all of it: [url=https://vic3tech.jane.berlin]vic3tech.jane.berlin[/url]. The rest of the guide shows how to use it, including on your own save.
 
 ================================================================================
 SECTION 2 TITLE: The 1836 start in numbers
@@ -30,7 +32,7 @@ SECTION 2 TITLE: The 1836 start in numbers
 All counts cover the 449 countries that exist on 1 January 1836. 158 of them are decentralized nations and 123 are subjects (puppets, colonies, protectorates and so on). "Europe" means the 66 whose capital is in Europe.
 
 [h2]Technology[/h2]
-There are 179 technologies. The game gives every country one of 7 starting tech packages ("tiers"); only 5 countries get the top one:
+There are 179 technologies. The game gives every country one of 7 starting tech packages ("tiers"). Only 5 countries get the top one:
 [list]
 [*][b]Great Britain[/b] starts with the most: 53 techs.
 [*][b]Belgium, France, Prussia and the USA[/b] follow with 51 each.
@@ -50,17 +52,17 @@ Most countries start with substantially fewer technologies: 134 are in tier 4, a
 [tr][td]Prussia 128[/td][td]USA 21[/td][/tr]
 [tr][td]Great Britain 121[/td][td]Sweden 18[/td][/tr]
 [/table]
-Battalion counts aren't the whole story. China's 485 are 410 Irregular Infantry and 75 Hussars; Irregular Infantry has 10 offense and 10 defense, against 20/25 for the Line Infantry most of Russia's and Austria's army is, and 25/35 for the Skirmish Infantry of France, Britain and Prussia.
+Battalion counts aren't the whole story. China's 485 are 410 Irregular Infantry and 75 Hussars. Irregular Infantry has 10 offense and 10 defense. The Line Infantry in most of Russia's and Austria's armies has 20 and 25, and the Skirmish Infantry of France, Britain and Prussia has 25 and 35.
 
 [h2]Laws[/h2]
 Out of 449 countries (and 66 in Europe):
 [list]
-[*][b]Mercantilism[/b] is the norm: 264 countries, 59 of 66 in Europe. Only 6 start with [b]Free Trade[/b] -- the free cities of Bremen, Frankfurt, Hamburg, Krakow and Lübeck, plus Columbia District -- and just 3 with [b]Protectionism[/b]: France, Great Britain and the USA.
-[*][b]Monarchy[/b] rules 233 countries; [b]Presidential Republic[/b] 32, [b]Parliamentary Republic[/b] only 3.
-[*][b]Autocracy[/b] is the starting point for 352 countries. Some voting at all is rare: Wealth Voting 19, Census Suffrage 8, Landed Voting 5 -- and nobody starts with Universal Suffrage.
+[*][b]Mercantilism[/b] is the norm: 264 countries, 59 of 66 in Europe. Only 6 start with [b]Free Trade[/b]: the free cities of Bremen, Frankfurt, Hamburg, Krakow and Lübeck, plus Columbia District. Just 3 start with [b]Protectionism[/b]: France, Great Britain and the USA.
+[*][b]Monarchy[/b] rules 233 countries. [b]Presidential Republic[/b] rules 32, [b]Parliamentary Republic[/b] only 3.
+[*][b]Autocracy[/b] is the starting point for 352 countries. Any voting at all is rare: Wealth Voting 19, Census Suffrage 8, Landed Voting 5. Nobody starts with Universal Suffrage.
 [*][b]Serfdom[/b]: 296 countries worldwide, but only 3 in Europe: Russia, the Ottomans and Tarki.
 [*][b]Slavery Banned[/b]: 160 countries, 57 of them in Europe.
-[*][b]Professional Army[/b] in 55 of 66 European countries; the rest of the world mostly starts with [b]Peasant Levies[/b] (316).
+[*][b]Professional Army[/b] in 55 of 66 European countries. The rest of the world mostly starts with [b]Peasant Levies[/b] (316).
 [/list]
 
 ================================================================================
@@ -85,7 +87,7 @@ SECTION 4 TITLE: Armies, units, economy and trade
 
 [IMAGE: 4-economy.png]
 
-[b]Economy[/b]: buildings by sector and resources -- arable land and the maximum levels of mines, logging camps, fisheries and so on, including undiscovered gold, oil and rubber. Useful for picking a country to build around.
+[b]Economy[/b]: buildings by sector, and resources. That means arable land and the maximum levels of mines, logging camps, fisheries and so on, including undiscovered gold, oil and rubber. Useful for picking a country to build around.
 
 [IMAGE: 5-trade.png]
 
@@ -96,7 +98,7 @@ SECTION 5 TITLE: Laws
 ================================================================================
 [IMAGE: 6-laws.png]
 
-Every law group with the country's law highlighted and the alternatives next to it; laws that need a tech or another law it doesn't have yet are dimmed. Click a law for the game's description, its effects, the tech it needs and which countries have it.
+Every law group with the country's law highlighted and the alternatives next to it. Laws that need a tech or another law it doesn't have yet are dimmed. Click a law for the game's description, its effects, the tech it needs and which countries have it.
 
 ================================================================================
 SECTION 6 TITLE: Your own campaign
@@ -116,6 +118,6 @@ SECTION 7 TITLE: Credits
 ================================================================================
 Unofficial fan project, not affiliated with or endorsed by Paradox Interactive. Victoria 3 and all its data, art and text are © Paradox Interactive.
 
-Melting saves is done by [url=https://pdx.tools]pdx.tools[/url], the free save analyzer for Paradox games -- thank you!
+Melting saves is done by [url=https://pdx.tools]pdx.tools[/url], the free save analyzer for Paradox games. Thank you!
 
 Spotted a mistake, or want something added? Leave a comment.
