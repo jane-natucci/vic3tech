@@ -1,49 +1,5 @@
-/* Colours (light and dark), the header and the page layout. */
+/* Colours (dark only), the header and the page layout. */
 :root {
-  color-scheme: light;
-  --bg: #f4efe4;
-  --panel: #fbf8f1;
-  --ink: #231d14;
-  --muted: #7a6d58;
-  --line: #d9cfbc;
-  --accent: #8a2c1f;
-  --accent-soft: #f1ddd6;
-  --node: #fffdf8;
-  --arrow: #b7a88d;
-  --arrow-on: #5a4a32;
-  --inf: #6b7f4e;
-  --cav: #b2803a;
-  --art: #8a2c1f;
-  --other: #8d8577;
-  --sotl: #2f4f6f;
-  --frig: #7a9cb8;
-  --gov: #6d4f82;
-}
-/* Dark: follows the system unless the visitor picked a theme with the
-   header's ☀️/🌙 button (stored, applied as data-theme on <html>). */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #17140f;
-    --panel: #201c16;
-    --ink: #eee5d3;
-    --muted: #a1937b;
-    --line: #3a3228;
-    --accent: #e0876f;
-    --accent-soft: #3b231c;
-    --node: #27221b;
-    --arrow: #4d4336;
-    --arrow-on: #c9b692;
-    --inf: #93a86f;
-    --cav: #d3a258;
-    --art: #d8735c;
-    --other: #8d8577;
-    --sotl: #7ea4c8;
-    --frig: #4f6f8d;
-    --gov: #a98bc0;
-  }
-}
-:root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #17140f;
   --panel: #201c16;
@@ -65,8 +21,6 @@
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-.theme-toggle { flex: none; font: inherit; font-size: 1em; line-height: 1; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: transparent; cursor: pointer; }
-.theme-toggle:hover { border-color: var(--accent); }
 html, body { height: 100%; }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;

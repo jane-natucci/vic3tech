@@ -40,14 +40,6 @@
   </script>
   <!--seo:head-->
   <link rel="icon" type="image/svg+xml" href="/vic3/favicon.svg?v=__DATA_VERSION__">
-  <script>
-    // Runs before the page draws, so neither of these flashes.
-    // 1. Theme: the visitor's pick from the ☀️/🌙 button, else the system's.
-    try {
-      const t = localStorage.getItem("vic3-theme");
-      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
-    } catch {}
-  </script>
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/sidebar.css">
   <link rel="stylesheet" href="/css/tech.css">
@@ -80,7 +72,6 @@
       <button id="loadSave" title="See your own campaign in every tab">Load your save…</button>
       <input type="file" id="saveFile" accept=".v3" hidden>
     </div>
-    <button type="button" class="theme-toggle" id="themeToggle"></button>
     <div class="current" id="current"></div>
     <div class="save-banner" id="saveStatus" role="status"></div>
   </header>

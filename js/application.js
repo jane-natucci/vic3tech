@@ -7,7 +7,6 @@ import { parseHash, showView, render, setSubTab } from "./page.js";
 import { renderSidebar } from "./sidebar.js";
 import "./header.js";
 import "./tooltip.js";
-import "./theme.js";
 import { scrollToTech, layoutTrees } from "./views/tech.js";
 import "./views/armies.js";
 import "./views/units.js";
