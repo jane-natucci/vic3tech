@@ -11,9 +11,34 @@ export const asset = path => `/vic3/${path}?v=${assetVersion}`;
 // Flags are versioned by themselves (deploy.sh writes a digest of the pictures), so a redrawn flag shows up at once.
 const FLAGS_VERSION = "__FLAGS_VERSION__";
 export const flagUrl = path => `/vic3/flags/${path}?v=${FLAGS_VERSION.startsWith("__") ? assetVersion : FLAGS_VERSION}`;
-// The country's own 1836 flag, drawn from the game's coat-of-arms recipes (extract_flags.rb). A tag with no
-// picture (a country formed later, seen in a loaded save) shows its letters instead.
-export const flagHtml = (c, cls = "flag") => `<span class="${cls}" title="${esc(c.name)}"><img class="fimg" src="${flagUrl(`s/${c.tag}.png`)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('none');this.replaceWith('${c.tag}')"></span>`;
+// The country's flag, drawn from the game's coat-of-arms recipes (extract_flags.rb). A tag with no picture shows
+// its letters instead.
+export const flagHtml = (c, cls = "flag") => `<span class="${cls}" title="${esc(c.name)}"><img class="fimg" src="${flagUrl(`s/${flagFile(c)}.png`)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('none');this.replaceWith('${c.tag}')"></span>`;
+
+// Which picture: in a loaded save, the flag the country flies by its laws then (a council republic's red one, a
+// republic's ...), from vic3/flags/variants.json: per tag its 1836 flag ("d", the picture <TAG>.png), its country
+// type in the game files ("t", for countries a save doesn't give one) and its flag definitions as
+// [coa, priority, condition]. The valid one with the highest priority wins, the first on a tie, as in
+// the game. Without a save, or for a country with only one flag, the 1836 picture.
+export function flagFile(c) {
+  const rules = state.saveInfo && state.flagVariants?.[c.tag];
+  const laws = c.laws || state.byTag[c.tag]?.laws;
+  if (!rules || !laws) return c.tag;
+  const has = new Set(laws), type = c.type || state.byTag[c.tag]?.type || rules.t;
+  let best = null;
+  for (const [coa, priority, cond] of rules.v) if (holds(cond, has, type) && (!best || priority > best[1])) best = [coa, priority];
+  return !best || best[0] === rules.d ? c.tag : `v/${best[0]}`;
+}
+
+// A condition: true / false, ["law", id], ["type", "decentralized"] (the country type), ["and", ...], ["or", ...]
+// or ["not", c]. What it couldn't tell from the game files (a ruler's ideology ...) is already false.
+export const holds = (cond, laws, type = null) =>
+  cond === true ? true : !Array.isArray(cond) ? false :
+  cond[0] === "law" ? laws.has(cond[1]) :
+  cond[0] === "type" ? type === cond[1] :
+  cond[0] === "not" ? !holds(cond[1], laws, type) :
+  cond[0] === "and" ? cond.slice(1).every(x => holds(x, laws, type)) :
+  cond[0] === "or" ? cond.slice(1).some(x => holds(x, laws, type)) : false;
 export const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
 
 export const ERA_NAMES = { era_1: "Era I · before 1836", era_2: "Era II · 1836–1861", era_3: "Era III · 1862–1886", era_4: "Era IV · 1887–1911", era_5: "Era V · 1911–1936" };

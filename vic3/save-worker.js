@@ -56,7 +56,7 @@ async function read(file) {
 function summarize(o) {
   const byId = {};
   for (const [id, c] of Object.entries(o.countries)) {
-    byId[id] = { tag: c.tag, capitalRegion: o.states[c.capital]?.region || null, prestige: c.prestige, gdp: c.gdp,
+    byId[id] = { tag: c.tag, type: c.type || null, capitalRegion: o.states[c.capital]?.region || null, prestige: c.prestige, gdp: c.gdp,
                  techs: o.techs[id] || [], laws: o.laws[id] || [], army: {}, navy: {}, states: [] };
   }
   const stateInfo = {};

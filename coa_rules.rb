@@ -4,12 +4,14 @@
 # its tag, its laws and its cultures. Anything it can't judge (a variable, a ruler's ideology, a
 # government type that only exists later) counts as "not true", which for 1836 is the right way.
 require_relative "vic3_script"
+require "set"
 
 class CoaRules
   # Pacts that make one country the subject of another (the rest, such as a shared market, don't).
   SUBJECT_PACTS = %w[colony dominion personal_union protectorate puppet chartered_company tributary vassal].freeze
 
-  Facts = Struct.new(:tag, :laws, :cultures, :scope, keyword_init: true)
+  # type: decentralized, recognized ... when known (nil: can't tell).
+  Facts = Struct.new(:tag, :laws, :cultures, :scope, :type, keyword_init: true)
 
   # Facts of every existing country by tag: set by the caller, for rules that look at an overlord.
   attr_writer :all_facts
@@ -25,6 +27,10 @@ class CoaRules
       Vic3Script.parse(File.read(f)).each { |k, _, v| @lists[k] = v if k && v.is_a?(Array) && !k.start_with?("@") }
     end
     @pacts = start_pacts(game)
+    # The option each game rule starts on (formable_nations: all_formable_nations ...): has_game_rule asks for one.
+    @default_rules = Dir[game.join("common/game_rules/*.txt").to_s].sort.flat_map do |f|
+      Vic3Script.parse(File.read(f)).filter_map { |k, _, v| Vic3Script.value(v, "default") if k && v.is_a?(Array) }
+    end.to_set
     @names = Hash.new { |h, k| h[k] = [] }
     Dir[game.join("common/dynamic_country_names/*.txt").to_s].sort.each do |f|
       Vic3Script.parse(File.read(f)).each do |tag, _, body|
@@ -49,6 +55,47 @@ class CoaRules
       best = [priority, coa] if best.nil? || priority > best.first
     end
     best ? best.last : facts.tag
+  end
+
+  # The flag definitions of a tag as [coa, priority, condition], for the page to choose from by a save's laws.
+  # A condition is what the trigger says about the country's own laws, with everything else (its cultures, being a
+  # subject, other countries) settled now from what we know of the start, what we can't tell counting as no:
+  #   true / false, ["law", "law_monarchy"], ["type", "decentralized"] (the country type), ["and", *c], ["or", *c]
+  #   or ["not", c].
+  # Definitions that can never hold, or whose art we can't draw, are left out.
+  def flag_variants(facts, known)
+    definitions(facts.tag).filter_map do |d|
+      coa = Vic3Script.value(d, "coa")
+      next unless coa.is_a?(String) && coa != "list" && known.include?(coa)
+
+      trigger = Vic3Script.value(d, "trigger")
+      cond = trigger.nil? ? true : law_condition(trigger, facts)
+      next if cond == false
+
+      [ coa, Vic3Script.value(d, "priority").to_f, cond ]
+    end
+  end
+
+  # Evaluates a condition from flag_variants against a set of laws: true / false / nil, like holds?.
+  # closed: what can't be told counts as false (what the page does with a save; the start rules keep nil).
+  def self.evaluate(cond, laws, closed: false, type: nil)
+    case cond
+    when true, false then cond
+    when nil then closed ? false : nil
+    else
+      op, *args = cond
+      case op
+      when "law" then laws.include?(args[0])
+      when "type" then type == args[0]
+      when "not" then (r = evaluate(args[0], laws, closed: closed, type: type)).nil? ? nil : !r
+      when "and"
+        rs = args.map { |a| evaluate(a, laws, closed: closed, type: type) }
+        rs.include?(false) ? false : rs.include?(nil) ? nil : true
+      when "or"
+        rs = args.map { |a| evaluate(a, laws, closed: closed, type: type) }
+        rs.include?(true) ? true : rs.include?(nil) ? nil : false
+      end
+    end
   end
 
   # [name key, adjective key] of the dynamic name that applies, or nil: the plain name stays.
@@ -149,6 +196,50 @@ class CoaRules
     out
   end
 
+  # The law-dependent form of holds? (see flag_variants): an AND of the block's entries, folded where it can be.
+  def law_condition(block, facts) = combine("and", block.reject { |k, _, _| k.nil? }.map { |k, op, v| law_entry(k, op, v, facts) })
+
+  def law_entry(key, op, value, facts)
+    case key
+    when "OR" then combine("or", value.reject { |k, _, _| k.nil? }.map { |k, o, v| law_entry(k, o, v, facts) })
+    when "AND" then law_condition(value, facts)
+    when "NOT", "NOR" then negate(combine("or", value.reject { |k, _, _| k.nil? }.map { |k, o, v| law_entry(k, o, v, facts) }))
+    when "has_law", "has_law_or_variant"
+      # Inside c:XXX = { } the laws are another country's: settle that from the start, as before.
+      facts.scope && facts.scope != facts.tag ? settled(key, op, value, facts) : [ "law", value.to_s.delete_prefix("law_type:") ]
+    when "scope:actor" then value.is_a?(Array) ? law_condition(value, facts.dup.tap { |f| f.scope = nil }) : false
+    # Decentralized, recognized ...: it changes during a game, and a save says which.
+    when "is_country_type"
+      facts.scope && facts.scope != facts.tag ? settled(key, op, value, facts) : [ "type", value.to_s ]
+    else
+      if @triggers.key?(key) && %w[yes no].include?(value) && !(facts.scope && facts.scope != facts.tag)
+        c = law_condition(@triggers[key], facts)
+        value == "yes" ? c : negate(c)
+      else
+        settled(key, op, value, facts)
+      end
+    end
+  end
+
+  # Something that isn't about the country's own laws, settled from the start. What we can't tell counts as no right
+  # here, before any NOT around it: "a council republic NOT with its capital in Lancashire" holds for one whose
+  # capital we don't know.
+  def settled(key, op, value, facts) = entry(key, op, value, facts) || false
+
+  def negate(c) = c.nil? ? nil : c == true ? false : c == false ? true : (c.is_a?(Array) && c[0] == "not" ? c[1] : [ "not", c ])
+
+  # Kleene AND / OR with constants folded away.
+  def combine(op, parts)
+    stop, skip = op == "and" ? [ false, true ] : [ true, false ]
+    return stop if parts.include?(stop)
+
+    rest = parts.reject { |p| p == skip }.uniq
+    return skip if rest.empty?
+    return rest[0] if rest.size == 1
+
+    [ op, *rest.flat_map { |p| p.is_a?(Array) && p[0] == op ? p[1..] : [ p ] } ]
+  end
+
   # true / false / nil (can't tell). A block is an AND of its entries.
   def holds?(block, facts)
     results = block.reject { |k, _, _| k.nil? }.map { |k, op, v| entry(k, op, v, facts) }
@@ -175,6 +266,8 @@ class CoaRules
     when "exists" then value == "scope:actor" ? true : (value.to_s.start_with?("c:") ? @existing.include?(value.delete_prefix("c:")) : nil)
     when "scope:actor" then value.is_a?(Array) ? holds?(value, facts.dup.tap { |f| f.scope = nil }) : nil
     when "is_secessionist", "is_revolutionary", "is_revolutionary_or_secessionist", "has_variable" then value == "no"
+    when "is_country_type" then facts.type ? facts.type == value : nil
+    when "has_game_rule" then @default_rules.include?(value) # a game on the default rules
     when "game_date" then %w[< <=].include?(_op) ? true : nil # the start is before every date a rule waits for
     when "country_is_taikunate" then value == "no" # needs a campaign variable
     when "is_subject_type" then @pacts.any? { |_, sub, t| sub == facts.tag && t == value.to_s.delete_prefix("subject_type_") }

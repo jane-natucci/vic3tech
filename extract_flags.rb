@@ -6,6 +6,7 @@
 #
 #   ruby extract_flags.rb                  # every country
 #   ruby extract_flags.rb FRA PRU GBR      # just these tags (to look at them)
+#   ruby extract_flags.rb --rules-only     # only vic3/flags/variants.json, drawing nothing (the flags are there)
 #   FLAG_OUT=/some/dir ruby extract_flags.rb FRA   # somewhere else
 #
 # How the art works, found by sampling the textures: in a pattern, red is the first colour, yellow
@@ -316,6 +317,8 @@ DEFINITIONS = Dir[GAME.join("common/country_definitions/*.txt").to_s].sort.flat_
                     .select { |k, _, v| k && v.is_a?(Array) }.to_h { |k, _, v| [ k, v ] }
 RULES = CoaRules.new(GAME, COUNTRIES.keys.to_set)
 
+def country_type(tag) = Vic3Script.value(DEFINITIONS[tag] || [], "country_type")
+
 def recipe_for(tag)
   cultures = Vic3Script.list(Vic3Script.value(DEFINITIONS[tag] || [], "cultures"))
   c = COUNTRIES[tag]
@@ -325,9 +328,9 @@ def recipe_for(tag)
   unless c
     return tag if COA.key?(tag)
 
-    return RULES.flag_coa(CoaRules::Facts.new(tag: tag, laws: Set.new, cultures: cultures.to_set), COA.keys.to_set)
+    return RULES.flag_coa(CoaRules::Facts.new(tag: tag, laws: Set.new, cultures: cultures.to_set, type: country_type(tag)), COA.keys.to_set)
   end
-  RULES.flag_coa(CoaRules::Facts.new(tag: tag, laws: c["laws"].to_set, cultures: cultures.to_set), COA.keys.to_set)
+  RULES.flag_coa(CoaRules::Facts.new(tag: tag, laws: c["laws"].to_set, cultures: cultures.to_set, type: country_type(tag)), COA.keys.to_set)
 end
 
 SMALL = "72x48" # the list on the left of a page: about 36 px wide, drawn at twice that for sharp screens
@@ -347,20 +350,77 @@ end
 # Every country the game defines, not only the 1836 ones, so a save with a country formed or released later shows its
 # flag too. The dynamic ones (D00 ...) are left out: the game makes up their flag during a campaign.
 ALL_TAGS = DEFINITIONS.reject { |_, body| Vic3Script.value(body, "dynamic_country_definition") == "yes" }.keys
-tags = ARGV.empty? ? ALL_TAGS : ARGV
+RULES_ONLY = ARGV.delete("--rules-only")
+tags = RULES_ONLY ? [] : ARGV.empty? ? ALL_TAGS : ARGV
 FileUtils.mkdir_p(OUT.join("s"))
 ok = []
 failed = {}
+def write_flag(final, name)
+  run("magick", final, "-resize", "#{W}x#{H}", "-strip", "-define", "png:exclude-chunk=date,time", png(OUT.join("#{name}.png")))
+  run("magick", final, "-filter", "Lanczos", "-resize", SMALL, "-strip", "-define", "png:exclude-chunk=date,time", png(OUT.join("s", "#{name}.png")))
+end
+
 tags.each do |tag|
   Dir.mktmpdir("flag") do |dir|
     recipe = recipe_for(tag)
-    final = COA.key?(recipe) ? render(recipe, dir) : map_colour_tile(tag, dir)
-    run("magick", final, "-resize", "#{W}x#{H}", "-strip", "-define", "png:exclude-chunk=date,time", png(OUT.join("#{tag}.png")))
-    run("magick", final, "-filter", "Lanczos", "-resize", SMALL, "-strip", "-define", "png:exclude-chunk=date,time", png(OUT.join("s", "#{tag}.png")))
+    write_flag(COA.key?(recipe) ? render(recipe, dir) : map_colour_tile(tag, dir), tag)
     ok << tag
   rescue StandardError => e
     failed[tag] = e.message[0, 120]
   end
+end
+
+# --- The flag a country flies later, by its laws (a loaded save) ------------------------------------------------------
+# A council republic flies a red flag, a republic often a different one than a monarchy ... vic3/flags/variants.json
+# has, for every country with more than one, its 1836 flag ("d", the picture <TAG>.png), its country type ("t") and its flag definitions as
+# [coa, priority, condition on its laws] (CoaRules#flag_variants); the page picks the valid one with the highest
+# priority, from the save's laws and country type. What a condition can't tell (a ruler's ideology ...) counts as no:
+# for the 1836 laws that picks exactly the flags above, for every country. The other flags are drawn into v/.
+def closed(cond)
+  case cond
+  when nil then false
+  when Array
+    op, *args = cond
+    return cond if %w[law type].include?(op)
+
+    args = args.map { |a| closed(a) }
+    case op
+    when "not" then args[0] == true ? false : args[0] == false ? true : [ "not", args[0] ]
+    else RULES.send(:combine, op, args)
+    end
+  else cond
+  end
+end
+
+if ARGV.empty?
+  known = COA.keys.to_set
+  variants = {}
+  ALL_TAGS.each do |tag|
+    cultures = Vic3Script.list(Vic3Script.value(DEFINITIONS[tag] || [], "cultures")).to_set
+    v = RULES.flag_variants(CoaRules::Facts.new(tag: tag, laws: Set.new, cultures: cultures), known)
+             .map { |coa, p, c| [ coa, p, closed(c) ] }.reject { |_, _, c| c == false }
+    default = recipe_for(tag)
+    next unless v.any? { |coa, _, _| coa != default }
+
+    # "t": its country type in the game files, for the 1836 countries (a save has its own).
+    variants[tag] = { "d" => default, "t" => country_type(tag),
+                      "v" => v.map { |coa, p, c| [ coa, p.to_i == p ? p.to_i : p, c ] } }
+  end
+  coas = variants.flat_map { |_, x| x["v"].map(&:first) - [ x["d"] ] }.uniq.sort
+  FileUtils.mkdir_p(OUT.join("v"))
+  FileUtils.mkdir_p(OUT.join("s", "v"))
+  drawn = coas.count do |coa|
+    Dir.mktmpdir("flag") do |dir|
+      write_flag(render(coa, dir), File.join("v", coa)) unless RULES_ONLY && OUT.join("v", "#{coa}.png").file?
+      true
+    rescue StandardError => e
+      failed[coa] = e.message[0, 120]
+      false
+    end
+  end
+  variants.each_value { |x| x["v"].reject! { |coa, _, _| failed.key?(coa) } } # a flag we couldn't draw: keep the 1836 one
+  File.write(OUT.join("variants.json"), JSON.generate(variants))
+  puts "Variants: #{variants.size} countries can change flag; #{drawn} of #{coas.size} other flags ready in #{OUT.join('v')}"
 end
 puts "Flags: #{ok.size} drawn into #{OUT}, #{failed.size} failed"
 shown = WARNINGS.select { |recipe, w| ok.any? { |t| recipe_for(t) == recipe } || true }

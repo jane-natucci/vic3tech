@@ -1,6 +1,6 @@
 // Loading a melted save (dialog, drag and drop) and swapping its countries in for the 1836 ones.
 import { state } from "../state.js";
-import { asset, esc } from "../helpers.js";
+import { asset, esc, flagUrl } from "../helpers.js";
 import { parseHash, render } from "../page.js";
 import { renderSidebar } from "../sidebar.js";
 import { economy, loadEconomy, aggregateEconomy } from "../views/economy.js";
@@ -40,6 +40,8 @@ function loadSaveFile(file) {
 
 export async function applySave(sum, fileName, sharedId = null) {
   const econ = await loadEconomy();
+  // Which flag each country flies by its laws (helpers.js flagFile). Without it, every country keeps its 1836 flag.
+  state.flagVariants ??= await fetch(flagUrl("variants.json")).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   state.base ??= { countries: state.data.countries, econCountries: econ.countries, resourceIds: econ.resourceIds, pinned: state.pinned };
   const types = {
     units: Object.fromEntries(state.data.units.map(u => [u.id, u])),
@@ -76,6 +78,8 @@ function countryFromSave(sc, econ, types) {
     techs, techSet: new Set(techs), army, navy, prestige: sc.prestige, gdp: sc.gdp,
     // Saves shared before laws were read have none.
     laws: (sc.laws || []).map(l => l.id).filter(id => state.data.laws?.[id]),
+    // Decentralized, recognized ... (it picks some flags; saves shared before it was read have none).
+    type: sc.type || null,
     lawSince: Object.fromEntries((sc.laws || []).map(l => [l.id, l.since])),
     men: Object.values(sc.army).reduce((n, a) => n + a.manpower, 0),
   };

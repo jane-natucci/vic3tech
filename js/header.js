@@ -1,6 +1,6 @@
 // The header: the open country's name, flag (the waving one in the corner) and headline numbers.
 import { state, current } from "./state.js";
-import { flagUrl, flagHtml, esc, battalions, ships, catCount } from "./helpers.js";
+import { flagUrl, flagFile, flagHtml, esc, battalions, ships, catCount } from "./helpers.js";
 
 // The current country's flag in the corner, hung like cloth in a still wave (the game's flags wave; this keeps
 // the folds and their light and shadow but doesn't move). Drawn from the flag picture: every pixel column is
@@ -24,7 +24,7 @@ function drawCornerFlag(c) {
     }
     document.body.classList.add("has-flag");
   };
-  img.src = flagUrl(`${c.tag}.png`);
+  img.src = flagUrl(`${flagFile(c)}.png`);
 }
 
 export function renderHeader() {

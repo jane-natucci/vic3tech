@@ -41,7 +41,8 @@ else
   [ -f vic3/data.json ] || { echo "No vic3/data.json -- run: ruby extract.rb" >&2; exit 1; }
   data="vic3/data.json"
   if [ -d vic3/flags ]; then
-    find vic3/flags -name '*.png' | sort | xargs cat | md5 | cut -c1-10 > vic3/flags/VERSION
+    # The pictures and the rules for which one a country flies (variants.json).
+    find vic3/flags \( -name '*.png' -o -name '*.json' \) | sort | xargs cat | md5 | cut -c1-10 > vic3/flags/VERSION
   else
     echo 0 > "$tmp/VERSION"; mkdir -p vic3/flags; cp "$tmp/VERSION" vic3/flags/VERSION
   fi
