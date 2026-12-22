@@ -113,7 +113,7 @@ function show(note, controls, body) {
 function renderTreaties(c, save) {
   const note = save
     ? "Treaties in your save. Goods transfers are valued at the current <b>world market</b> price (the save has no local prices), money transfers are exact; the net is per week for the selected country."
-    : "Treaties in force at the 1836 start. Goods transfers are valued at <b>base prices</b> — real prices only exist once a game runs, so load a save for those. Money transfers are exact.";
+    : "Treaties in force at the 1836 start. Goods transfers are valued at <b>base prices</b>. Real prices only exist once a game runs, so load a save for those. Money transfers are exact.";
   const radio = (value, label) =>
     `<label><input type="radio" name="treatyScope" value="${value}" ${state.treatyScope === value ? "checked" : ""}> ${label}</label>`;
   const controls = `${radio("mine", `${esc(c.name)}'s treaties`)}\n      ${radio("all", "All treaties")}`;
@@ -163,7 +163,7 @@ function articleText(a) {
 function renderPrices(save) {
   const note = save
     ? "Current world market price of every traded good, how far it is from its base price (the game caps prices at −75% and +75%), and the last ~4 years of history. It's one world price per good, the same for every country (the save doesn't keep each market's local prices). At +75%, demand far outweighs supply, or nobody produces the good yet (e.g. aeroplanes in 1841)."
-    : "Base price of every traded good. Real prices only exist once a game runs — load a save to see current world market prices and their history.";
+    : "Base price of every traded good. Real prices only exist once a game runs. Load a save to see current world market prices and their history.";
   const head = `<tr><th>Good</th><th class="num">Base</th>${save ? `<th class="num">Now</th><th>vs base</th><th>Last ~4 years</th>` : ""}</tr>`;
   const goods = state.data.goods.filter(g => g.market_index != null);
   show(note, "", `<table class="prices">${head}${goods.map(g => priceRow(g, save)).join("")}</table>`);
@@ -212,7 +212,7 @@ function renderTradeCenters(c, save) {
   }
   const note = save
     ? `${esc(c.name)}'s trade centers in your save: level, weekly revenue and profit, and what each state's trade center exports and imports, counted in <b>trades</b> — batches of the good's trade quantity (e.g. 5 ammunition, 10 of most goods) per week — then the totals per good. <b>≈ Worth</b> is an estimate: the goods moved, valued at world market prices. Hover over (or tap) a good for its name.`
-    : `${esc(c.name)}'s trade centers at the 1836 start and their levels. What they import and export only exists once a game runs — load a save to see it.`;
+    : `${esc(c.name)}'s trade centers at the 1836 start and their levels. What they import and export only exists once a game runs. Load a save to see it.`;
   const states = tradeCenterStates(econOf(c));
   if (!states.length) {
     show(note, "", `<p class="muted">${esc(c.name)} has no trade centers${save ? " in this save" : " at the start"}.</p>`);

@@ -124,7 +124,7 @@ function lawBox(c, id, group) {
     <div class="meta">${boxFacts(c, id)}</div>
     ${law.desc ? `<p class="law-desc">${esc(law.desc)}</p>` : ""}
     ${modifierList(law)}
-    <div class="who">${holders.length} of ${counted.length} ${european()}countries ${haveWord()} it${holders.length ? " — click a flag to see that country:" : "."}</div>
+    <div class="who">${holders.length} of ${counted.length} ${european()}countries ${haveWord()} it${holders.length ? ". Click a flag to see that country:" : "."}</div>
     <div class="law-flags">${flagButtons(holders)}</div>
     <button class="to-compare" data-law-compare="${group.id}">Compare every ${esc(group.name.toLowerCase())} law across countries →</button>
   </div>`;
@@ -165,7 +165,7 @@ function renderCompareView(c) {
 // When no counted country has a law in the group: say so once, instead of "0 of 0" on every law.
 function noneInGroup(group) {
   const name = group.name.toLowerCase(), article = /^[aeiou]/.test(name) ? "an" : "a";
-  const hint = state.scope === "all" ? "" : " — switch the sidebar to Whole world to see the countries that do";
+  const hint = state.scope === "all" ? "" : ". Switch the sidebar to Whole world to see the countries that do";
   return `<p class="muted">No ${european()}country ${hasWord()} ${article} ${esc(name)} law${state.saveInfo ? " in your save" : ""}${hint}.</p>`;
 }
 

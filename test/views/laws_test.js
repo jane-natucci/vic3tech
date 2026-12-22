@@ -103,7 +103,7 @@ test("clicking the open law again, or Close, closes its box", () => {
 
 test("the box's flags pin a country", () => {
   fire("lawBody", "click", { matches: ["[data-law]"], dataset: { law: "law_monarchy" } });
-  assert.match(text(html("lawBody")), /2 of 2 European countries start with it — click a flag to see that country:/);
+  assert.match(text(html("lawBody")), /2 of 2 European countries start with it. Click a flag to see that country:/);
   assert.match(html("lawBody"), /<span data-tag="GBR" class="pinned">/);
   fire("lawBody", "click", { matches: ["[data-tag]"], dataset: { tag: "FRA" } });
   assert.equal(state.pinned, "FRA");
@@ -169,7 +169,7 @@ test("across countries, a group no counted country has a law in says so instead 
     fire("lawTabs", "click", { matches: ["button"], dataset: { lawKind: "compare" } });
     fire("lawBody", "change", { id: "lawGroupPick", value: "lawgroup_internal_security" });
     const body = html("lawBody");
-    assert.match(body, /<p class="muted">No European country starts with an internal security law — switch the sidebar to Whole world to see the countries that do\.<\/p>/);
+    assert.match(body, /<p class="muted">No European country starts with an internal security law. Switch the sidebar to Whole world to see the countries that do\.<\/p>/);
     assert.doesNotMatch(body, /of \d+ countries/);
     assert.match(body, /<div class="bar"><i style="width:0%"><\/i><\/div>/);
     assert.match(text(body), /No Home Affairs Nothing\./, "the laws themselves are still there to read");

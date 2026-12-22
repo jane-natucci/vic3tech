@@ -131,7 +131,7 @@ pages.each do |c|
       <p>Similar in size: #{links_to.call(near)}. <a href="/">All countries</a>.</p>
     </details>
   HTML
-  title = "#{c["name"]} in #{SHORT} (#{YEAR}): technologies, army, navy and laws – #{SHORT} Tech"
+  title = "#{c["name"]} in #{SHORT} (#{YEAR}): technologies, army, navy and laws · #{SHORT} Tech"
   url = "#{SITE}/country/#{c["slug"]}"
   html = retag(template, title: title, description: description(c), url: url)
   html = html.sub("<!--seo:about-->", block)

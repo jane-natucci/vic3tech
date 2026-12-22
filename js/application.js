@@ -22,7 +22,6 @@ import { openSharedFromUrl } from "./save/share.js";
 // Start-up: load the 1836 data, then open the country, tab and tech the address asks for.
 fetch(asset("data.json")).then(r => r.json()).then(data => {
   state.data = data;
-  if (data.game_version) document.getElementById("gameVersion").textContent = ` (version ${data.game_version})`;
   data.techs.forEach(t => state.techs[t.id] = t);
   data.countries.forEach(c => { c.techSet = new Set(c.techs); state.byTag[c.tag] = c; });
   const { tag, techId, view, sub } = parseHash();
