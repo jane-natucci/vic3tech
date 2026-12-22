@@ -69,3 +69,14 @@ test("Back from the Flags page returns to the tab the corner flag was clicked on
   assert.ok(!element("flagView").classList.contains("on"));
   history.state = null; location.hash = "";
 });
+
+test("the small flag in the country bar (phones) opens the Flags page too, the rest of the bar doesn't", () => {
+  location.hash = "#GBR";
+  fire("current", "click", { matches: [".flag"] });
+  assert.equal(location.hash, "#GBR/flags/country");
+
+  location.hash = "#GBR";
+  fire("current", "click", { matches: [".cname"] });
+  assert.equal(location.hash, "#GBR");
+  history.state = null; location.hash = "";
+});

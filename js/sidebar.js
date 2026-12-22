@@ -51,9 +51,10 @@ aside.addEventListener("click", e => {
   if (row) pin(row.dataset.tag);
 });
 
-// Phones: the header's country button opens the list as a full-screen picker.
-document.getElementById("current").addEventListener("click", () => {
-  if (!isPhone()) return;
+// Phones: the header's country button opens the list as a full-screen picker. Its flag opens the Flags page
+// instead (header.js).
+document.getElementById("current").addEventListener("click", e => {
+  if (!isPhone() || e.target.closest(".flag")) return;
   document.body.classList.add("picker-open");
   aside.scrollTop = 0;
 });

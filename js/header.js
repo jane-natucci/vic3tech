@@ -40,6 +40,8 @@ cornerFlag.addEventListener("click", openFlags);
 cornerFlag.addEventListener("keydown", e => {
   if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFlags(); }
 });
+// Phones have no corner flag: the small flag in the country bar does the same.
+document.getElementById("current").addEventListener("click", e => { if (e.target.closest(".flag")) openFlags(); });
 
 export function renderHeader() {
   const c = current();
