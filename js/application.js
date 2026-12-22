@@ -14,6 +14,7 @@ import "./views/economy.js";
 import "./views/trade.js";
 import "./views/laws.js";
 import "./views/map.js";
+import "./views/flags.js";
 import "./save/load.js";
 import "./save/recent.js";
 import { openSharedFromUrl } from "./save/share.js";

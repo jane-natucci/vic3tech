@@ -1,0 +1,66 @@
+/* Flags tab: the matrix of every country's flag by form of government, and one country's flags with their rules. */
+#flagView { overflow: auto; flex-direction: column; }
+#flagView > * { flex: none; } /* the column of sub-tabs and body scrolls, it doesn't squeeze them */
+#flagBody { padding: 12px 20px 40px; }
+.flag-intro { font-size: 0.86em; color: var(--muted); line-height: 1.5; max-width: 900px; margin-bottom: 8px; }
+.flag-intro b { color: var(--ink); font-weight: 600; }
+.flag-hover { font-size: 0.85em; color: var(--accent); min-height: 1.4em; margin-bottom: 6px; }
+.flag-hover b { color: var(--ink); }
+
+/* The matrix: countries down, governments across. The pointer's row and column light up like a crosshair, the
+   flags that differ from a country's usual one glow, the rest stay dim. */
+.flag-matrix-wrap { overflow: visible; }
+.flag-matrix { border-collapse: separate; border-spacing: 0; }
+.flag-matrix th { cursor: default; user-select: auto; }
+.flag-matrix thead th { position: sticky; top: 41px; z-index: 2; background: var(--bg); padding: 8px 3px 10px; vertical-align: bottom;
+  font-size: 0.66em; color: var(--muted); text-align: center; border-bottom: 1px solid var(--line); white-space: normal; }
+.flag-matrix thead th span { display: block; width: 62px; margin: 0 auto; line-height: 1.25; }
+.flag-matrix thead th.now span { color: var(--accent); }
+.flag-matrix th.who { position: sticky; left: 0; z-index: 1; background: var(--bg); text-align: left; padding: 4px 12px 4px 0; min-width: 170px; text-transform: none; letter-spacing: 0; }
+.flag-matrix thead th.who { z-index: 4; }
+.flag-matrix th.who .n { display: block; font-weight: normal; font-size: 1.15em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; }
+.flag-matrix th.who .count { display: block; font-size: 0.9em; letter-spacing: 0.04em; color: var(--muted); font-weight: normal; }
+#flagSearch { font: inherit; font-family: inherit; font-size: 1.3em; text-transform: none; letter-spacing: 0; width: 100%; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+.flag-matrix td { padding: 4px 3px; text-align: center; border-bottom: 1px solid color-mix(in srgb, var(--line) 45%, transparent); transition: background 0.12s; }
+.flag-matrix td img { display: block; width: 54px; height: 36px; margin: 0 auto; border-radius: 3px; object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5); transition: transform 0.12s, opacity 0.12s, box-shadow 0.12s, filter 0.12s; }
+.flag-matrix td.usual img { opacity: 0.32; filter: saturate(0.5); }
+.flag-matrix td.alt img { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 0 10px color-mix(in srgb, var(--accent) 35%, transparent); }
+.flag-matrix td.none { color: var(--muted); font-size: 0.8em; }
+.flag-matrix tbody tr { cursor: pointer; }
+.flag-matrix tbody tr:hover td, .flag-matrix tbody tr:hover th.who { background: color-mix(in srgb, var(--accent) 9%, var(--bg)); }
+.flag-matrix tbody tr:hover th.who .n { color: var(--accent); }
+.flag-matrix tbody tr:hover td img { opacity: 1; filter: none; }
+.flag-matrix td:hover img { transform: scale(1.55); position: relative; z-index: 1; opacity: 1; filter: none;
+  box-shadow: 0 0 0 1px var(--accent), 0 6px 22px rgba(0, 0, 0, 0.7), 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent); }
+/* The column under the pointer (flags.js writes its number on the table). */
+.flag-matrix[data-col="1"] [data-col="1"], .flag-matrix[data-col="2"] [data-col="2"], .flag-matrix[data-col="3"] [data-col="3"],
+.flag-matrix[data-col="4"] [data-col="4"], .flag-matrix[data-col="5"] [data-col="5"], .flag-matrix[data-col="6"] [data-col="6"],
+.flag-matrix[data-col="7"] [data-col="7"], .flag-matrix[data-col="8"] [data-col="8"] { background: color-mix(in srgb, var(--accent) 9%, var(--bg)); }
+.flag-matrix[data-col="1"] th[data-col="1"] span, .flag-matrix[data-col="2"] th[data-col="2"] span, .flag-matrix[data-col="3"] th[data-col="3"] span,
+.flag-matrix[data-col="4"] th[data-col="4"] span, .flag-matrix[data-col="5"] th[data-col="5"] span, .flag-matrix[data-col="6"] th[data-col="6"] span,
+.flag-matrix[data-col="7"] th[data-col="7"] span, .flag-matrix[data-col="8"] th[data-col="8"] span { color: var(--accent); }
+
+/* One country: each flag big, with what makes the game pick it. */
+.flag-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; margin-top: 8px; max-width: 1200px; }
+.flag-card { margin: 0; border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 12px; }
+.flag-card img { display: block; width: 100%; max-width: 240px; aspect-ratio: 3 / 2; border-radius: 4px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5); margin-bottom: 10px; }
+.flag-card.now { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 20px color-mix(in srgb, var(--accent) 25%, transparent); }
+.flag-card.again { opacity: 0.75; }
+.flag-card figcaption b { font-family: Georgia, serif; font-weight: normal; font-size: 1.08em; }
+.flag-card .badge { display: inline-block; margin-left: 8px; font-size: 0.72em; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 1px 7px; vertical-align: 2px; }
+.flag-card .prio { display: block; font-size: 0.75em; color: var(--muted); margin: 2px 0 6px; }
+.flag-card .cond { font-size: 0.84em; line-height: 1.45; color: var(--muted); }
+.flag-card .cond b { color: var(--ink); font-weight: 600; }
+.flag-card .cond ul { margin: 2px 0 2px 16px; }
+.flag-country .flag-card:only-child { max-width: 320px; }
+
+/* Phones: a narrower name column, so more flags fit beside it. */
+@media (max-width: 700px) {
+  #flagBody { padding: 10px 12px 30px; }
+  .flag-matrix th.who { min-width: 112px; }
+  .flag-matrix th.who .n { max-width: 112px; font-size: 1.05em; }
+  .flag-matrix thead th.who { min-width: 112px; }
+  .flag-matrix td img { width: 48px; height: 32px; }
+  .flag-cards { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+}

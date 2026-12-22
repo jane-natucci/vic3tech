@@ -12,7 +12,7 @@ export const data = () => ({
   eras: ["era_1", "era_2", "era_3"],
   categories: ["production", "military", "society"],
   research: { era_cost: { era_1: 7500, era_2: 10000, era_3: 12500 }, base_innovation: 50, ahead_of_time_penalty: 0.25 },
-  country_names: { GBR: "Great Britain", FRA: "France", JAP: "Japan" },
+  country_names: { GBR: "Great Britain", FRA: "France", JAP: "Japan", GER: "Germany" },
   state_regions: { STATE_AVALON: "europe", STATE_BRETLAND: "europe", STATE_KYUSHU: "asia" },
   techs: [
     tech("enclosure", "era_1", "production"),
@@ -157,3 +157,16 @@ export const map = () => ({
   cultures: { avalonian: "Avalonian", welsh: "Welsh", breton: "Breton", french: "French", japanese: "Japanese" },
 });
 export const mapPixels = () => new Uint8ClampedArray([1, 1, 2, 3, 1, 0, 0, 3, 4, 4, 0, 0].flatMap(n => [n & 255, n >> 8, 0, 255]));
+
+// vic3/flags/variants.json: per tag its usual flag ("d"), its country type ("t") and its flag definitions as
+// [coa, priority, condition]. GER is a country formed during a game: the sidebar has no Germany to pin.
+export const flagVariants = () => ({
+  GBR: { d: "GBR", t: "recognized", v: [
+    ["GBR", 1, true],
+    ["GBR_republic", 15, ["or", ["law", "law_presidential_republic"], ["law", "law_parliamentary_republic"]]],
+    ["GBR_dictatorship", 16, ["and", ["or", ["law", "law_presidential_republic"], ["law", "law_parliamentary_republic"]], ["or", ["law", "law_autocracy"], ["law", "law_single_party_state"]]]],
+    ["GBR_communist", 1500, ["law", "law_council_republic"]],
+  ] },
+  GER: { d: "GER", t: "recognized", v: [["GER", 1, true], ["GER_modern", 10, ["not", ["law", "law_monarchy"]]]] },
+  FRA: { d: "FRA", t: "recognized", v: [["FRA", 1, true]] },
+});
