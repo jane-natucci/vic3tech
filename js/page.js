@@ -96,6 +96,9 @@ addEventListener("hashchange", () => {
     // Redraw even when only the sub-tab changed ("#SIC/economy/buildings" -> "#SIC/economy/resources").
     if (!viewOn(view)) showView(view, { sync: false });
     else { renderSidebar(); render(); }
+  } else if (history.state?.view && !viewOn(history.state.view)) {
+    // Back to an address that remembered its tab (the corner flag's link writes it before leaving).
+    showView(history.state.view, { sync: false });
   }
 });
 

@@ -7,7 +7,7 @@ import { flagUrl, flagFile, flagHtml, esc, battalions, ships, catCount } from ".
 // lifted or dropped along one wave that grows away from the pole, with a light or dark band where the cloth folds.
 function drawCornerFlag(c) {
   const cv = document.getElementById("cornerFlag"), img = new Image(), ratio = window.devicePixelRatio || 1;
-  cv.setAttribute("aria-label", c.name); cv.title = c.name;
+  cv.setAttribute("aria-label", `${c.name}: see its flags`); cv.title = `${c.name}: see its flags`;
   img.onerror = () => document.body.classList.remove("has-flag");
   img.onload = () => {
     if (current()?.tag !== c.tag) return; // the pointer has moved on to another country
@@ -26,6 +26,20 @@ function drawCornerFlag(c) {
   };
   img.src = flagUrl(`${flagFile(c)}.png`);
 }
+
+// Clicking the corner flag (or Enter on it) opens the Flags page on that country: its flags and when it flies
+// each. The page has no button in the top bar, so this is the way in. Going by the address keeps Back working.
+const cornerFlag = document.getElementById("cornerFlag");
+const openFlags = () => {
+  // The address of the Technology tab is a bare "#TAG", which keeps whatever tab is open: remember the tab here, so
+  // Back returns to it (see the hashchange listener in page.js).
+  history.replaceState({ view: document.querySelector(".view.on")?.id }, "");
+  location.hash = `#${current().tag}/flags/country`;
+};
+cornerFlag.addEventListener("click", openFlags);
+cornerFlag.addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFlags(); }
+});
 
 export function renderHeader() {
   const c = current();

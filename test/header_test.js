@@ -1,5 +1,5 @@
 // js/header.js: the open country's name, flag and headline numbers.
-import { html, fire, until } from "./test_helper.js";
+import { html, fire, until, element } from "./test_helper.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { state } from "../js/state.js";
@@ -36,4 +36,36 @@ test("hovering a country in the sidebar previews it in the header, until the poi
   fire("aside", "mouseleave");
   assert.equal(state.preview, null);
   assert.match(text(html("current")), /^Great Britain/);
+});
+
+test("clicking the corner flag, or Enter on it, opens the Flags page on that country", () => {
+  location.hash = "";
+  fire("cornerFlag", "click");
+  assert.equal(location.hash, "#GBR/flags/country");
+
+  location.hash = "";
+  const keys = [];
+  for (const fn of element("cornerFlag").listeners.keydown) {
+    fn({ key: "Enter", preventDefault: () => keys.push("Enter") });
+    fn({ key: "a", preventDefault: () => keys.push("a") });
+  }
+  assert.deepEqual(keys, ["Enter"]);
+  assert.equal(location.hash, "#GBR/flags/country");
+  location.hash = "";
+});
+
+test("Back from the Flags page returns to the tab the corner flag was clicked on", () => {
+  location.hash = "#GBR";
+  fire("cornerFlag", "click");
+  const remembered = history.state;
+  assert.deepEqual(remembered, { view: "techView" });
+  fire("window", "hashchange");
+  assert.ok(element("flagView").classList.contains("on"));
+
+  // Back: the browser restores the earlier address and its remembered state.
+  location.hash = "#GBR"; history.state = remembered;
+  fire("window", "hashchange");
+  assert.ok(element("techView").classList.contains("on"));
+  assert.ok(!element("flagView").classList.contains("on"));
+  history.state = null; location.hash = "";
 });

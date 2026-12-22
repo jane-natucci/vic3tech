@@ -64,7 +64,10 @@ globalThis.document = {
 };
 globalThis.location = { hash: "", search: "", pathname: "/", hostname: "victoria3.net", origin: "https://victoria3.net" };
 globalThis.history = {
-  replaceState(_state, _title, url) {
+  state: null,
+  replaceState(state, _title, url) {
+    this.state = state ?? null;
+    if (url === undefined) return; // like a browser: the address stays
     const u = new URL(url, "https://victoria3.net" + location.pathname);
     location.hash = u.hash; location.search = u.search; location.pathname = u.pathname;
   },
