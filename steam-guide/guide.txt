@@ -24,7 +24,7 @@ TLDR: This is like a library of countries.
 
 Before a campaign I always want to know: [i]who actually starts ahead?[/i] Who has the tech, the army, the navy, the progressive laws? The game doesn't show that side by side, so I read it out of the game files and put it in one place.
 
-This guide sums up what the 1836 start looks like. If you want to check a specific country, I also made a free fan site with all of it: [url=https://vic3tech.jane.berlin]vic3tech.jane.berlin[/url]. The rest of the guide shows how to use it, including on your own save.
+This guide sums up what the 1836 start looks like. If you want to check a specific country, I also made a free fan site with all of it: [url=https://victoria3.net]victoria3.net[/url]. The rest of the guide shows how to use it, including on your own save.
 
 ================================================================================
 SECTION 2 TITLE: The 1836 start in numbers
@@ -135,7 +135,7 @@ SECTION 3 TITLE: Look up any country: technology
 ================================================================================
 [IMAGE: 1-tech-tree.png]
 
-On [url=https://vic3tech.jane.berlin]the site[/url], pick a country in the sidebar (hover over another to preview it). The Europe / Whole world switch decides who's listed.
+On [url=https://victoria3.net]the site[/url], pick a country in the sidebar (hover over another to preview it). The Europe / Whole world switch decides who's listed.
 
 The tech tree shows production, military and society by era, technologies the country has and can research next. Click a tech for its effects, what it unlocks, its cost, and which countries start with it. The sidebar ranks countries by techs in the open category.
 
