@@ -16,7 +16,7 @@ require "time"
 Encoding.default_external = Encoding::UTF_8 # a CI runner may not have a UTF-8 locale
 Encoding.default_internal = nil
 
-SITE = "https://vic3tech.jane.berlin"
+SITE = "https://victoria3.net"
 GAME = "Victoria 3"
 SHORT = "Vic3"
 YEAR = "1836"

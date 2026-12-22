@@ -62,10 +62,10 @@ globalThis.document = {
     return [];
   },
 };
-globalThis.location = { hash: "", search: "", pathname: "/", hostname: "vic3tech.jane.berlin", origin: "https://vic3tech.jane.berlin" };
+globalThis.location = { hash: "", search: "", pathname: "/", hostname: "victoria3.net", origin: "https://victoria3.net" };
 globalThis.history = {
   replaceState(_state, _title, url) {
-    const u = new URL(url, "https://vic3tech.jane.berlin" + location.pathname);
+    const u = new URL(url, "https://victoria3.net" + location.pathname);
     location.hash = u.hash; location.search = u.search; location.pathname = u.pathname;
   },
 };

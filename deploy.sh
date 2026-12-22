@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Uploads the site to S3, where CloudFront serves it as vic3tech.jane.berlin.
+# Uploads the site to S3, where CloudFront serves it as victoria3.net (and the old vic3tech.jane.berlin).
 #
 #   ./deploy.sh              full deploy: page, our own files and the game
 #                            data in vic3/ (run extract.rb first; needs a

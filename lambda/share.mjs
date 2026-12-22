@@ -3,7 +3,7 @@
 // host arbitrary files), and stores it in the site's bucket as
 // shares/<random id>.json.gz, which CloudFront serves at /shares/<id>.json.gz.
 //
-// Reached through CloudFront at https://vic3tech.jane.berlin/api/share. Its
+// Reached through CloudFront at https://victoria3.net/api/share. Its
 // code is deployed by this repo's deploy.sh; the function itself, its
 // permissions and limits are set up in the site's (separate) infrastructure
 // config.
